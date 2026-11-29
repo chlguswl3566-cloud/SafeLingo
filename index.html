@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f9ff">
+<title>SafeLingo 시연</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0" rel="stylesheet">
+<style>
+/* VOICE: 현장용 — 크고 단단하고 즉시 읽히는, 듀오링고식 보상감
+   IDEA: 조선소 안전조끼(오렌지)와 선체 네이비, 기계식으로 눌리는 버튼
+   PICTURE: 각 화면의 작동하는 도구 자체(학습 카드, 서명 패드, 안전패스)
+   COLOUR/TYPE: Stitch DESIGN.md 토큰 — #F97316 / #0F172A / #10B981, Space Grotesk + Plus Jakarta + Noto Sans KR
+   LAYOUT: 모바일 한 칼럼(≤460px), 데스크톱은 가운데 폰 폭 */
+:root{color-scheme:light;--or:#f97316;--ord:#c2410c;--ordd:#9d4300;--navy:#0f172a;--navy2:#1e293b;--gr:#10b981;--grd:#047857;--red:#ef4444;--redd:#b91c1c;--yel:#f59e0b;--bg:#f8f9ff;--card:#fff;--line:#e2e8f0;--mut:#5b6476;--ink:#0b1c30;--soft:#eff4ff;--soft2:#e5eeff;--peach:#fff7ed;--peach2:#ffedd5;--rad:16px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:#dfe6f1;color:var(--ink);font:15px/1.5 "Plus Jakarta Sans","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Space Grotesk","Noto Sans KR",sans-serif;margin:0;letter-spacing:-.01em}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible,label:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.ms{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;font-size:22px;line-height:1;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0;vertical-align:middle;overflow:hidden;width:1em}
+.fill{font-variation-settings:'FILL' 1}
+.app{max-width:460px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;box-shadow:0 0 40px rgba(15,23,42,.08)}
+header{position:sticky;top:0;z-index:30;background:rgba(248,249,255,.94);backdrop-filter:blur(12px);padding-top:env(safe-area-inset-top);box-shadow:0 1px 8px rgba(0,0,0,.05)}
+.hbar{height:60px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{display:flex;align-items:center;gap:8px}
+.logo b{font:700 19px/1 "Space Grotesk";color:var(--ordd);display:block}
+.logo small{font:700 10px/1.4 "Plus Jakarta Sans";color:var(--mut);letter-spacing:.06em}
+.hact{display:flex;align-items:center;gap:4px}
+.lbtn{height:38px;padding:0 10px;border-radius:10px;background:var(--soft);display:flex;align-items:center;gap:4px;font-weight:700;font-size:13px}
+.ibtn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;position:relative}
+.ibtn:active{background:var(--soft2)}
+.dot{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 0 2px var(--bg)}
+.langbar{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:var(--soft);scrollbar-width:none}
+.langbar::-webkit-scrollbar{display:none}
+.lchip{flex:none;height:34px;padding:0 12px;border-radius:999px;background:#fff;font-weight:600;font-size:13px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.lchip.on{background:var(--ordd);color:#fff}
+main{padding:14px 14px calc(104px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border-radius:var(--rad);padding:16px;box-shadow:0 4px 12px -2px rgba(15,23,42,.08);margin-bottom:14px}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mut{color:var(--mut)}
+.sub{color:var(--mut);font-size:13px;line-height:1.45;margin-top:2px}
+.sub:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.c-or{background:var(--peach2);color:var(--ord)}.c-gr{background:#d1fae5;color:var(--grd)}.c-red{background:#fee2e2;color:var(--redd)}.c-blue{background:var(--soft2);color:#3f465c}.c-navy{background:var(--navy);color:#fff}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:14px;font:700 16px/1.25 "Plus Jakarta Sans","Noto Sans KR";padding:10px 16px;transition:transform .08s,box-shadow .08s;text-align:center}
+.bp{background:var(--or);color:#fff;box-shadow:0 4px 0 var(--ord)}
+.bp:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ord)}
+.bd{background:var(--navy);color:#fff;box-shadow:0 4px 0 #020617}
+.bd:active{transform:translateY(3px);box-shadow:0 1px 0 #020617}
+.bg{background:var(--gr);color:#fff;box-shadow:0 4px 0 var(--grd)}
+.bg:active{transform:translateY(3px);box-shadow:0 1px 0 var(--grd)}
+.bo{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.bo:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.btn[disabled]{background:#e2e8f0;color:#94a3b8;box-shadow:0 4px 0 #cbd5e1;cursor:not-allowed;transform:none}
+.sbtn{height:40px;padding:0 12px;border-radius:10px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.sbtn:active{transform:translateY(1px)}
+.bar{height:10px;border-radius:99px;background:var(--soft2);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:var(--or);transition:width .4s}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,460px);background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:30}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 10px;color:#64748b;text-decoration:none;font-size:11.5px;font-weight:600}
+nav a.on{color:var(--ordd)}
+nav a.on .ms{font-variation-settings:'FILL' 1}
+.hd{font:700 18px/1.3 "Space Grotesk","Noto Sans KR";margin:4px 2px 10px}
+.kv{font:700 30px/1.1 "Space Grotesk";letter-spacing:-.02em}
+/* home */
+.alert{border-radius:12px;background:#fef2f2;padding:12px;display:flex;gap:10px;margin-top:12px}
+.aicon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none;color:#fff}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px;text-align:center;font-size:12px;font-weight:600;color:var(--mut)}
+.week i{display:grid;place-items:center;height:36px;border-radius:9px;background:var(--ordd);color:#fff;margin-bottom:3px;font-style:normal}
+.week i.today{background:#fff;border:2px dashed var(--or);color:var(--or)}
+.week i.today.ok{background:var(--or);border:0;color:#fff}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.duo .card{margin:0}
+.sos{background:linear-gradient(160deg,#dc2626,#b91c1c);color:#fff;box-shadow:0 4px 0 #7f1d1d}
+.hold{position:relative;overflow:hidden;background:#fff;color:var(--redd);border-radius:12px;min-height:48px;width:100%;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;user-select:none;-webkit-user-select:none;touch-action:none}
+.hold s{position:absolute;inset:0;width:0;background:#fecaca;text-decoration:none}
+.hold span{position:relative}
+.mem{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--soft);margin-top:8px}
+/* learn */
+.hearts{display:flex;align-items:center;gap:3px;color:var(--red);font-weight:800}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border-radius:14px;background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);margin-top:10px;min-height:56px}
+.opt.sel{border-color:var(--or);background:var(--peach);box-shadow:0 3px 0 var(--or)}
+.opt.ok{border-color:var(--gr);background:#ecfdf5;box-shadow:0 3px 0 var(--gr)}
+.opt.no{border-color:var(--red);background:#fef2f2;box-shadow:0 3px 0 var(--red)}
+.opt .k{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--soft2);font-weight:800;flex:none;font-size:13px}
+.opt.sel .k{background:var(--or);color:#fff}
+.otxt{font-weight:600;line-height:1.4}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.pic{border:2px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 3px 0 var(--line);padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:110px;justify-content:center}
+.pic .ms{font-size:42px;color:var(--navy2)}
+.pic.sel{border-color:var(--or);background:var(--peach);box-shadow:0 3px 0 var(--or)}
+.say{background:var(--soft);border-radius:14px;padding:14px;margin-top:12px}
+.say q{display:block;font:700 21px/1.4 "Noto Sans KR";quotes:"“" "”"}
+.say mark{background:var(--peach2);color:var(--ordd);padding:0 4px;border-radius:6px}
+.mic{width:96px;height:96px;border-radius:50%;background:var(--ordd);color:#fff;display:grid;place-items:center;margin:14px auto 6px;box-shadow:0 5px 0 #5b2500}
+.mic .ms{font-size:40px}
+.mic.rec{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(239,68,68,.18),0 5px 0 #7f1d1d}}
+@media (prefers-reduced-motion:reduce){.mic.rec{animation:none}*{transition:none!important}}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border-radius:14px;border:2px dashed #cbd5e1;margin-top:12px}
+.tile{height:44px;padding:0 14px;border-radius:12px;background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);font-weight:700;font-size:16px}
+.tile.used{visibility:hidden}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
+.vocab{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vc{background:#fff;border-radius:14px;padding:12px 6px;text-align:center;box-shadow:0 2px 6px rgba(15,23,42,.06);display:flex;flex-direction:column;align-items:center;gap:3px}
+.vc .ms{font-size:28px;color:var(--ordd)}
+.vc b{font-size:14px}
+.vc small{font-size:11.5px;color:var(--mut);line-height:1.3}
+.hero{border-radius:14px;overflow:hidden;background:#cbd5e1;margin-top:12px;position:relative}
+.hero svg{display:block;width:100%;height:auto}
+/* sheet & modal */
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,110%);width:min(100%,460px);z-index:60;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;transition:transform .25s ease,visibility .25s;visibility:hidden}
+.sheet.show{transform:translate(-50%,0);visibility:visible}
+.sheet.good{background:#d1fae5;color:#064e3b}.sheet.bad{background:#fee2e2;color:#7f1d1d}
+.sheet h3{font-size:20px;display:flex;align-items:center;gap:8px}
+.scrim{position:fixed;inset:0;background:rgba(15,23,42,.72);z-index:70;display:flex;align-items:flex-end;justify-content:center}
+.modal{background:#fff;width:min(100%,460px);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 12px 32px rgba(0,0,0,.22)}
+@media (min-width:600px){.scrim{align-items:center}.modal{border-radius:22px}}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.mhead h3{font-size:19px}
+.big{font:700 64px/1 "Space Grotesk";text-align:center;color:var(--redd);margin:10px 0}
+.toast{position:fixed;left:50%;top:calc(72px + env(safe-area-inset-top));transform:translate(-50%,-20px);opacity:0;background:var(--navy);color:#fff;padding:12px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:90;transition:.25s;width:max-content;max-width:min(92vw,420px);pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* quiz */
+.pad{position:relative;height:180px;border:2px dashed #94a3b8;border-radius:14px;background:#fafcff;touch-action:none;margin-top:10px}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.pad .ph{position:absolute;inset:0;display:grid;place-items:center;color:#94a3b8;font-weight:600;pointer-events:none}
+.stamp{font-size:12px;color:var(--mut);margin-top:8px;display:grid;gap:3px}
+/* passport */
+.pp{background:linear-gradient(160deg,#1e293b,#0f172a);color:#fff;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 10px 24px rgba(15,23,42,.25)}
+.pp .mut{color:#cbd5e1}
+.qrbox{background:#fff;color:var(--ink);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;margin-top:14px}
+.qr{width:92px;height:92px;flex:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);text-align:center;font-size:11.5px}
+.stats b{display:block;font-size:14px;margin-top:3px;color:#fff}
+.tl{border-left:3px solid var(--line);margin-left:8px;padding-left:16px;position:relative}
+.tl .card{position:relative}
+.tl .card::before{content:"";position:absolute;left:-26px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--gr);border:3px solid var(--bg)}
+.cert{border:3px double var(--navy);border-radius:12px;padding:18px;text-align:center;background:#fffdf8}
+/* admin */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.kpis .card{margin:0;padding:14px}
+.kpis .kv{font-size:clamp(22px,6.4vw,28px);margin:8px 0 4px;white-space:nowrap}
+.nat{margin-top:12px}
+.nat .between{font-size:14px;margin-bottom:6px}
+.feed{display:flex;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.feed:first-child{border-top:0}
+.av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 15px "Space Grotesk";color:#fff;position:relative}
+.av em{position:absolute;right:-4px;bottom:-4px;font-style:normal;font-size:14px}
+.ellip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sosbar{background:#dc2626;color:#fff;border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:0 4px 0 #7f1d1d}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{border:1px solid var(--line);padding:6px 5px;text-align:left}
+th{background:var(--soft)}
+td.n{text-align:right;white-space:nowrap}
+.demo{font-size:11.5px;color:#94a3b8;text-align:center;margin:6px 0 0}
+
+.streak3d{position:relative;height:190px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#e0f2fe,#a5d8f3);margin-top:12px;touch-action:pan-y}.streak3d canvas{display:block;width:100%;height:100%;touch-action:pan-y}.week.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.streak3d .hint{position:absolute;top:10px;left:12px;color:#0c4a6e;font-weight:600;font-size:11px;pointer-events:none}.streakcontrols{display:flex;gap:8px;margin-top:8px}.streakcontrols button{flex:1}.streakdetail{font-size:13px;margin-top:8px;color:var(--mut)}.streakfallback{padding:35px 16px;color:#0c4a6e;text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="hbar">
+      <div class="logo">
+        <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ffedd5"/><path d="M9 23a11 11 0 0 1 22 0z" fill="#f97316"/><rect x="7" y="22" width="26" height="4" rx="2" fill="#c2410c"/><path d="M18 12h4v6h-4z" fill="#fff"/><path d="M12 30q8 5 16 0" stroke="#0f172a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+        <div><b>SafeLingo</b><small id="hsub">HOME</small></div>
+      </div>
+      <div class="hact">
+        <button class="lbtn" data-act="langmenu" aria-label="언어 변경"><span id="hflag">🇻🇳</span><span id="hcode">VN</span><span class="ms" style="font-size:18px">expand_more</span></button>
+        <button class="ibtn" data-act="notis" aria-label="알림"><span class="ms">notifications</span><i class="dot" id="ndot"></i></button>
+      </div>
+    </div>
+    <div class="langbar" id="langbar"></div>
+  </header>
+  <main id="main"></main>
+  <nav id="nav">
+    <a href="#home" data-r="home"><span class="ms">home</span>홈</a>
+    <a href="#learn" data-r="learn"><span class="ms">school</span>안전학습</a>
+    <a href="#quiz" data-r="quiz"><span class="ms">fact_check</span>안전평가</a>
+    <a href="#passport" data-r="passport"><span class="ms">verified_user</span>안전패스</a>
+    <a href="#admin" data-r="admin"><span class="ms">monitoring</span>관리자</a>
+  </nav>
+</div>
+<div class="sheet" id="sheet"></div>
+<div id="mroot"></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+
+<script>
+{
+/* ---------- 기본 ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LANGS=[
+ {k:'vi',f:'🇻🇳',n:'Tiếng Việt',c:'VN',tts:'vi-VN'},
+ {k:'ko',f:'🇰🇷',n:'한국어',c:'KO',tts:'ko-KR'},
+ {k:'id',f:'🇮🇩',n:'Bahasa Indonesia',c:'ID',tts:'id-ID'},
+ {k:'uz',f:'🇺🇿',n:"O'zbek",c:'UZ',tts:'uz-UZ'},
+ {k:'en',f:'🇺🇸',n:'English',c:'EN',tts:'en-US'}];
+const LI={vi:0,id:1,uz:2,en:3};
+const KEY='safelingo-demo-v1';
+const DEF={lang:'vi',hearts:3,points:1450,todayDone:false,lessons:0,quiz:null,signed:null,review:null,sos:null,pushed:false,remind:false,submitted:false,feed:[],records:[]};
+let S;
+try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=Object.assign({},DEF)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const tr=a=>S.lang==='ko'||!a?'':a[LI[S.lang]];
+const sub=(a,cls='sub')=>{const t=tr(a);return t?`<div class="${cls}">${esc(t)}</div>`:''};
+const lang=()=>LANGS.find(l=>l.k===S.lang);
+const ago=ts=>{const s=Math.max(0,Math.round((Date.now()-ts)/1000));return s<60?'방금 전':s<3600?Math.floor(s/60)+'분 전':Math.floor(s/3600)+'시간 전'};
+const fmt=d=>{const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
+const day=d=>{const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())}`};
+const ms=(n,c='')=>`<span class="ms ${c}">${n}</span>`;
+let toastT;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+function speak(text,lc='ko-KR',rate=1){
+  try{if(!('speechSynthesis' in window)){toast('이 기기는 음성 재생을 지원하지 않아요');return}
+    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lc;u.rate=rate;speechSynthesis.speak(u)}catch(e){toast('음성 재생을 사용할 수 없어요')}}
+function avatar(name,color,flag=''){const ini=name.split(' ').map(w=>w[0]).slice(0,2).join('');return `<div class="av" style="background:${color}">${esc(ini)}${flag?`<em>${flag}</em>`:''}</div>`}
+
+/* ---------- 문구 ---------- */
+const U={
+ greet:['Chào buổi sáng! Hãy làm việc an toàn hôm nay.','Selamat pagi! Mari bekerja dengan aman hari ini.','Xayrli tong! Bugun xavfsiz ishlaylik.',"Good morning! Let's work safely today."],
+ wind:['Cảnh báo gió lớn! Khi làm việc trên giàn giáo cao, bắt buộc móc cả 2 dây an toàn.','Peringatan angin kencang! Di perancah tinggi, wajib kaitkan 2 tali pengaman.',"Kuchli shamol! Baland havozada ikkala xavfsizlik ilgagini mahkamlash shart.",'High wind warning! On high scaffolding, keep both lanyard hooks attached.'],
+ streak:['Chuỗi 7 ngày an toàn liên tiếp!','7 hari aman berturut-turut!','7 kun ketma-ket xavfsiz!','7 safe days in a row!'],
+ lesson:['Chống ngạt khí & đo oxy trong không gian kín','Cegah sesak napas & ukur oksigen di ruang terbatas',"Yopiq joyda bo'g'ilishning oldini olish va kislorodni o'lchash",'Confined space: oxygen check & suffocation prevention'],
+ must:['Bắt buộc','Wajib','Majburiy','Required'],
+ crane:['Tín hiệu cần cẩu khẩn cấp','Isyarat crane darurat','Kran favqulodda signallari','Emergency crane signals'],
+ sos:['Nhấn giữ để gọi quản lý khẩn cấp','Tekan lama untuk memanggil manajer','Rahbarni chaqirish uchun bosib turing','Press and hold to call the manager'],
+ scan:['Chụp biển báo tiếng Hàn, ứng dụng sẽ giải thích bằng tiếng mẹ đẻ.','Foto rambu berbahasa Korea, aplikasi menjelaskan dalam bahasa ibu.',"Koreyscha belgini suratga oling — ona tilingizda tushuntiriladi.",'Snap a Korean sign and get it explained in your language.'],
+ right:['Chính xác!','Benar!',"To'g'ri!",'Correct!'],
+ wrong:['Chưa đúng','Belum tepat',"Noto'g'ri",'Not quite'],
+ sign:['Tôi xác nhận đã hoàn thành khóa đào tạo an toàn này.','Saya menyatakan telah menyelesaikan pelatihan keselamatan ini.',"Ushbu xavfsizlik o'qishini tugatganimni tasdiqlayman.",'I confirm that I completed this safety training.'],
+ weak:['Khi làm việc trên cao, luôn móc cả 2 móc an toàn (Double Lanyard).','Saat bekerja di ketinggian, selalu kaitkan kedua kait (Double Lanyard).',"Balandlikda doim ikkala ilgakni (Double Lanyard) mahkamlang.",'At height, always keep both hooks attached (double lanyard).'],
+ nudge:['Quản lý đã nhắc bạn hoàn thành bài kiểm tra an toàn.','Manajer mengingatkan Anda untuk menyelesaikan tes keselamatan.',"Rahbar xavfsizlik testini topshirishni eslatdi.",'Your manager reminded you to finish the safety test.']
+};
+/* 학습 표현 */
+const P={
+ fan:{ko:'작업 전 환기 팬을 반드시 가동하십시오!',t:['Hãy chắc chắn bật quạt thông gió trước khi làm việc!','Pastikan kipas ventilasi menyala sebelum bekerja!','Ishdan oldin ventilyatorni albatta yoqing!','Always turn on the ventilation fan before work!']},
+ o2:{ko:'산소농도를 먼저 측정하세요.',t:['Hãy đo nồng độ oxy trước.','Ukur kadar oksigen terlebih dahulu.',"Avval kislorod miqdorini o'lchang.",'Measure the oxygen level first.']},
+ stop:{ko:'멈춰! 들어가지 마세요!',t:['Dừng lại! Đừng vào!','Berhenti! Jangan masuk!','To\'xta! Kirmang!','Stop! Do not go in!']},
+ help:{ko:'도와주세요! 사람이 쓰러졌어요!',t:['Cứu với! Có người ngã gục!','Tolong! Ada orang pingsan!','Yordam bering! Odam yiqildi!','Help! Someone has collapsed!']},
+ go:{ko:'제가 바로 들어가서 구할게요.',t:['Tôi sẽ vào cứu ngay.','Saya akan masuk menolong sekarang.','Hozir kirib qutqaraman.','I will go in and rescue now.']},
+ ok:{ko:'괜찮아요, 계속 일하세요.',t:['Không sao, cứ làm tiếp.','Tidak apa-apa, lanjut bekerja.','Hechqisi yo\'q, ishlayvering.','It is fine, keep working.']}
+};
+const VOC=[
+ {ko:'밀폐구역',i:'door_sliding',t:['Không gian kín','Ruang terbatas','Yopiq joy','Confined space']},
+ {ko:'가스 검지기',i:'sensors',t:['Máy đo khí','Detektor gas','Gaz detektori','Gas detector']},
+ {ko:'송풍기',i:'mode_fan',t:['Quạt thông gió','Blower ventilasi','Ventilyator','Ventilation blower']}];
+
+/* ---------- 그림 ---------- */
+const HERO=`<svg viewBox="0 0 400 210" role="img" aria-label="선박 이중저 맨홀 앞에서 송풍 덕트를 설치하는 작업자">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd3ee"/><stop offset="1" stop-color="#e8eef7"/></linearGradient></defs>
+<rect width="400" height="210" fill="url(#sky)"/>
+<g fill="#94a3b8"><rect x="300" y="20" width="8" height="120"/><rect x="250" y="20" width="120" height="7"/><path d="M262 27l38 40" stroke="#94a3b8" stroke-width="4"/><rect x="340" y="27" width="3" height="50"/></g>
+<rect x="0" y="140" width="400" height="70" fill="#7c5a43"/><rect x="0" y="140" width="400" height="8" fill="#5b4030"/>
+<rect x="40" y="58" width="150" height="104" rx="22" fill="#334155"/><rect x="58" y="76" width="114" height="70" rx="16" fill="#0b1220"/>
+<g fill="#475569">${[0,1,2,3,4,5].map(i=>`<circle cx="${55+i*24}" cy="66" r="3"/>`).join('')}</g>
+<g stroke="#facc15" stroke-width="16" fill="none" stroke-linecap="round"><path d="M110 132 C150 170 220 180 290 168"/></g>
+<g stroke="#a16207" stroke-width="2" fill="none">${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${126+i*20} ${150+Math.round(Math.sin(i/2)*6)}v18"/>`).join('')}</g>
+<rect x="282" y="150" width="46" height="34" rx="6" fill="#facc15"/><circle cx="305" cy="167" r="11" fill="#a16207"/><path d="M305 158v18M296 167h18" stroke="#fde68a" stroke-width="3"/>
+<g><circle cx="236" cy="92" r="12" fill="#e0b48a"/><path d="M222 90a14 13 0 0 1 28 0z" fill="#f97316"/><rect x="220" y="88" width="32" height="4" rx="2" fill="#c2410c"/>
+<path d="M224 106h26l6 40h-38z" fill="#1e3a8a"/><rect x="224" y="112" width="26" height="5" fill="#facc15"/><path d="M228 146l-4 22M246 146l6 22" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/><path d="M226 112l-20 18" stroke="#1e3a8a" stroke-width="8" stroke-linecap="round"/></g>
+</svg>`;
+const SCENE=`<svg viewBox="0 0 400 170" role="img" aria-label="밀폐구역 안에 쓰러진 동료와 바깥에서 소리치는 작업자">
+<rect width="400" height="170" fill="#e2e8f0"/><rect x="20" y="20" width="230" height="135" rx="26" fill="#334155"/><rect x="38" y="38" width="194" height="100" rx="18" fill="#0f172a"/>
+<g><ellipse cx="135" cy="118" rx="58" ry="7" fill="#020617"/><rect x="92" y="104" width="70" height="14" rx="7" fill="#1e3a8a"/><circle cx="176" cy="108" r="10" fill="#e0b48a"/><path d="M168 100a11 10 0 0 1 20 3z" fill="#f97316"/><path d="M92 112l-24 4" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/></g>
+<path d="M60 70q20-10 40 0t40 0" stroke="#64748b" stroke-width="3" fill="none" opacity=".7"/><path d="M110 52q20-10 40 0t40 0" stroke="#64748b" stroke-width="3" fill="none" opacity=".5"/>
+<g><circle cx="318" cy="70" r="14" fill="#e0b48a"/><path d="M302 68a16 15 0 0 1 32 0z" fill="#f97316"/><rect x="300" y="66" width="36" height="4" rx="2" fill="#c2410c"/><path d="M302 86h32l6 50h-44z" fill="#065f46"/><rect x="302" y="94" width="32" height="5" fill="#facc15"/><path d="M334 92l22-22" stroke="#065f46" stroke-width="8" stroke-linecap="round"/><path d="M276 60l10 6M272 76h12M278 90l9-5" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/></g>
+</svg>`;
+
+/* ---------- 학습(레슨) ---------- */
+const STEPS=[
+ {type:'listen',title:'한국어를 듣고 뜻을 고르세요',p:P.fan,opts:[P.o2,P.fan,P.stop],ans:1,ex:'“환기 팬을 가동하라” — 밀폐구역 들어가기 전 반드시 들어야 할 지시입니다.'},
+ {type:'pick',title:"'가스 검지기'를 고르세요",word:'가스 검지기',ans:1,ex:'가스 검지기로 산소(18% 이상 23.5% 미만)와 유해가스를 진입 전에 측정합니다.'},
+ {type:'shadow',title:'따라 말하기',p:P.fan,hl:'환기 팬'},
+ {type:'order',title:'뜻에 맞게 한국어 문장을 만드세요',p:P.o2,bank:['먼저','가동하십시오','측정하세요','산소농도를'],ans:['산소농도를','먼저','측정하세요'],ex:'“산소농도를 먼저 측정하세요.” 반장에게 그대로 말할 수 있어야 합니다.'},
+ {type:'scene',title:'동료가 밀폐구역 안에서 쓰러졌습니다. 가장 먼저 할 말은?',opts:[P.go,P.help,P.ok],ans:1,ex:'보호구 없이 들어가면 구조자도 쓰러집니다. 크게 외쳐 알리고 감시인·관리자를 부르세요.',exT:['Không vào nếu không có thiết bị bảo hộ. Hãy hô to và gọi người giám sát.','Jangan masuk tanpa APD. Berteriak dan panggil pengawas.',"Himoya vositasisiz kirmang. Baland ovozda xabar bering va kuzatuvchini chaqiring.",'Do not enter without protective gear. Shout for help and call the attendant.']}
+];
+let L={i:0,sel:null,order:[],shadow:null,right:0,done:false,rate:1,checked:false};
+function resetLesson(){L={i:0,sel:null,order:[],shadow:null,right:0,done:false,rate:1,checked:false}}
+
+function vLearn(){
+  const st=STEPS[L.i];
+  const pct=Math.round((L.done?5:L.i)/5*100);
+  const top=`<div class="card"><div class="between"><div><div class="mut" style="font-size:12px;font-weight:700">UNIT 04 · 중점 안전수칙</div><h2 style="font-size:20px">조선소 밀폐구역 작업 안전</h2>${sub(U.lesson)}</div>
+   <div class="hearts" aria-label="하트 ${S.hearts}개">${ms('favorite','fill')}${S.hearts}/3</div></div>
+   <div class="row" style="margin-top:12px"><div class="bar" style="flex:1"><i style="width:${pct}%"></i></div><b style="font-size:13px;color:var(--ordd)">${pct}%</b></div></div>`;
+  if(L.done){
+    const acc=Math.round(L.right/4*100);
+    return top+`<div class="card" style="text-align:center;padding:26px 16px">
+      <div style="width:84px;height:84px;border-radius:50%;background:#fef3c7;display:grid;place-items:center;margin:0 auto">${ms('emoji_events','fill').replace('class="ms','style="font-size:48px;color:#d97706" class="ms')}</div>
+      <h2 style="font-size:24px;margin-top:12px">레슨 완료!</h2>${sub(U.right)}
+      <div class="duo" style="margin:16px 0 4px"><div class="card" style="background:var(--peach)"><div class="mut" style="font-size:12px">획득 포인트</div><div class="kv" style="color:var(--ordd)">+50</div></div><div class="card" style="background:#ecfdf5"><div class="mut" style="font-size:12px">정답률</div><div class="kv" style="color:var(--grd)">${acc}%</div></div></div>
+      <p class="mut" style="font-size:13px">학습 기록이 관리자 화면에 바로 반영됐어요.</p>
+      <a href="#quiz" class="btn bp" style="text-decoration:none;margin-top:8px">${ms('fact_check')}안전평가 응시하기</a>
+      <button class="btn bo" style="margin-top:12px" data-act="relesson">${ms('replay')}다시 학습하기</button></div>`;
+  }
+  let body='';
+  if(st.type==='listen'){
+    body=`<div class="say"><div class="between"><span class="chip c-navy">${ms('record_voice_over')}현장 반장 지시</span>
+      <button class="sbtn" data-act="say" data-t="${esc(st.p.ko)}">${ms('volume_up')}한국어 듣기</button></div>
+      <p class="mut" style="margin:10px 0 0;font-size:13px">소리를 듣고 뜻을 고르세요 · 다시 들으려면 버튼을 누르세요</p></div>`+
+     st.opts.map((o,i)=>`<button class="opt ${L.sel===i?'sel':''} ${L.checked?(i===st.ans?'ok':L.sel===i?'no':''):''}" data-act="sel" data-i="${i}"><span class="k">${'ABC'[i]}</span><span class="otxt">${esc(S.lang==='ko'?o.ko:tr(o.t))}</span></button>`).join('');
+  }
+  if(st.type==='pick'){
+    body=`<div class="say between"><q style="font-size:24px">${esc(st.word)}</q><button class="sbtn" data-act="say" data-t="${esc(st.word)}">${ms('volume_up')}듣기</button></div>
+     <div class="pics">${VOC.map((v,i)=>`<button class="pic ${L.sel===i?'sel':''} ${L.checked?(i===st.ans?'ok':L.sel===i?'no':''):''}" data-act="sel" data-i="${i}" aria-label="그림 ${i+1}">${ms(v.i)}<span style="font-size:12px;color:var(--mut)">${i+1}</span></button>`).join('')}</div>`;
+  }
+  if(st.type==='shadow'){
+    const k=st.p.ko.replace(st.hl,`<mark>${st.hl}</mark>`);
+    body=`<div class="hero">${HERO}<span class="chip c-navy" style="position:absolute;left:10px;top:10px">${ms('warning')}Level 2 밀폐구역 (선박 이중저)</span><span class="chip c-gr" style="position:absolute;right:10px;bottom:10px">${ms('mode_fan')}강제 배기 작동중</span></div>
+     <div class="say"><div class="between"><span class="chip c-or">${ms('record_voice_over')}현장 반장 지시사항</span>
+       <div class="row" style="gap:4px"><button class="sbtn" data-act="rate" data-r="0.7" style="${L.rate<1?'border-color:var(--or)':''}">0.7x</button><button class="sbtn" data-act="rate" data-r="1" style="${L.rate===1?'border-color:var(--or)':''}">1.0x</button></div></div>
+      <q style="margin-top:10px">${k}</q>${sub(st.p.t)}
+      <button class="sbtn" style="margin-top:10px" data-act="say" data-t="${esc(st.p.ko)}">${ms('volume_up')}한국어 듣기</button></div>
+     <button class="mic ${L.rec?'rec':''}" data-act="mic" aria-label="녹음">${ms(L.rec?'stop':'mic','fill')}</button>
+     <p class="mut" style="text-align:center;font-size:13px;margin:4px 0 0">${L.rec?'듣고 있어요… 문장을 크게 말하세요':'버튼을 누르고 문장을 따라 말하세요'}</p>
+     ${L.shadow?`<div class="mem" style="background:${L.shadow.score>=80?'#ecfdf5':'#fff7ed'}"><span class="ms fill" style="color:${L.shadow.score>=80?'var(--gr)':'var(--or)'};font-size:30px">${L.shadow.score>=80?'verified':'record_voice_over'}</span><div><b style="color:${L.shadow.score>=80?'var(--grd)':'var(--ord)'}">발음 정확도 ${L.shadow.score}%</b><div class="mut" style="font-size:12.5px">${esc(L.shadow.note)}</div></div></div>`:''}
+     <div class="hd" style="font-size:15px;margin-top:16px">현장 필수 장비 어휘 <span class="mut" style="font-size:12px;font-weight:500">· 눌러서 듣기</span></div>
+     <div class="vocab">${VOC.map(v=>`<button class="vc" data-act="say" data-t="${esc(v.ko)}">${ms(v.i)}<b>${esc(v.ko)}</b>${tr(v.t)?`<small>${esc(tr(v.t))}</small>`:''}</button>`).join('')}</div>`;
+  }
+  if(st.type==='order'){
+    body=`<div class="say"><b>${esc(S.lang==='ko'?'뜻: 산소 수치를 먼저 확인하라':tr(st.p.t))}</b></div>
+     <div class="tiles" aria-label="내 답">${L.order.map((w,j)=>`<button class="tile" data-act="unpick" data-j="${j}">${esc(w)}</button>`).join('')||'<span class="mut" style="align-self:center;font-size:13px">아래 단어를 순서대로 누르세요</span>'}</div>
+     <div class="bank">${st.bank.map((w,i)=>`<button class="tile ${L.order.includes(w)?'used':''}" data-act="pick" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>`;
+  }
+  if(st.type==='scene'){
+    body=`<div class="hero">${SCENE}</div>`+st.opts.map((o,i)=>`<button class="opt ${L.sel===i?'sel':''} ${L.checked?(i===st.ans?'ok':L.sel===i?'no':''):''}" data-act="sel" data-i="${i}"><span class="k">${'ABC'[i]}</span><span><span class="otxt" style="display:block">${esc(o.ko)}</span>${sub(o.t)}</span></button>`).join('');
+  }
+  const can=st.type==='shadow'?!!L.shadow:st.type==='order'?L.order.length>0:L.sel!==null;
+  return top+`<div class="card"><div class="between" style="margin-bottom:4px"><span class="chip c-or">${ms('school')}${st.type==='scene'?'위험 상황 말하기':st.type==='shadow'?'음성 섀도잉':'듣기·어휘'}</span><span class="chip c-blue">Q${L.i+1} / 5</span></div>
+   <h2 style="font-size:19px;margin-top:8px">${esc(st.title)}</h2>${body}</div>
+   <button class="btn bp" data-act="check" ${can&&!L.checked?'':'disabled'}>${st.type==='shadow'?'계속하기':'정답 확인'} ${ms('arrow_forward')}</button>
+   <p class="demo">${S.lang!=='ko'?esc(lang().n)+' 자막 · ':''}공정별 세부 내용은 현장 안전관리자와 협의해 구성합니다</p>`;
+}
+function checkStep(){
+  const st=STEPS[L.i];let ok=true;
+  if(st.type==='order')ok=L.order.join(' ')===st.ans.join(' ');
+  else if(st.type!=='shadow')ok=L.sel===st.ans;
+  L.checked=true;
+  if(st.type!=='shadow'){if(ok)L.right++;else S.hearts=Math.max(0,S.hearts-1);save()}
+  render();
+  const exT=st.exT?tr(st.exT):'';
+  const ans=st.type==='order'?`정답: ${st.ans.join(' ')}`:st.type==='pick'?`정답: ${VOC[st.ans].ko}${tr(VOC[st.ans].t)?' — '+tr(VOC[st.ans].t):''}`:'';
+  showSheet(ok,ok?'정답이에요!':'아쉬워요',tr(ok?U.right:U.wrong),[ok?'':ans,st.ex||''].filter(Boolean).join('<br>')+(exT?`<div style="margin-top:6px;opacity:.85">${esc(exT)}</div>`:''));
+}
+function nextStep(){
+  hideSheet();
+  if(S.hearts<=0){openModal(`<div style="text-align:center"><span class="ms fill" style="font-size:56px;color:var(--red);width:auto">heart_broken</span><h3 style="font-size:21px;margin:8px 0">하트를 모두 썼어요</h3><p class="mut">처음부터 다시 학습하면 하트 3개가 채워져요.</p><button class="btn bp" data-act="refill">처음부터 다시 학습</button></div>`);return}
+  if(L.i<STEPS.length-1){L.i++;L.sel=null;L.order=[];L.checked=false;render();scrollTo(0,0);return}
+  L.done=true;
+  if(!S.todayDone){S.todayDone=true;S.points+=50;S.lessons++;S.feed.unshift({kind:'lesson',at:Date.now(),c:'밀폐구역 산소농도·질식 방지',score:Math.round(L.right/4*100)});save()}
+  render();scrollTo(0,0);
+}
+function showSheet(ok,title,nat,ex){
+  const s=$('#sheet');s.className='sheet '+(ok?'good':'bad');
+  s.innerHTML=`<h3>${ms(ok?'check_circle':'cancel','fill')}${title}${nat?` <span style="font-size:14px;font-weight:600;opacity:.8">${esc(nat)}</span>`:''}</h3>${ex?`<p style="margin:8px 0 14px;font-size:14px;line-height:1.5">${ex}</p>`:'<div style="height:12px"></div>'}<button class="btn ${ok?'bg':'bp'}" data-act="next">계속</button>`;
+  requestAnimationFrame(()=>s.classList.add('show'));
+}
+function hideSheet(){$('#sheet').classList.remove('show')}
+
+/* 섀도잉: 음성 인식(가능하면), 아니면 시연 점수 */
+let rec=null;
+function sim(a,b){a=a.replace(/[^가-힣]/g,'');b=b.replace(/[^가-힣]/g,'');if(!a||!b)return 0;
+  const m=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)m[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return Math.max(0,Math.round((1-m[a.length][b.length]/Math.max(a.length,b.length))*100))}
+function demoScore(){L.rec=false;const s=86+Math.floor(Math.random()*11);L.shadow={score:s,note:"시연 모드 점수입니다 (이 화면에서는 마이크를 쓸 수 없어요). '환기 팬' 발음을 또박또박 해보세요."};render()}
+function toggleMic(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(L.rec){try{rec&&rec.stop()}catch(e){}if(!rec)demoScore();return}
+  L.rec=true;render();
+  if(!SR){setTimeout(demoScore,1800);return}
+  try{
+    rec=new SR();rec.lang='ko-KR';rec.interimResults=false;rec.maxAlternatives=1;let got=false;
+    rec.onresult=e=>{got=true;const said=e.results[0][0].transcript;const sc=sim(STEPS[2].p.ko,said);L.shadow={score:sc,note:`인식된 문장: “${said}”`};};
+    rec.onerror=()=>{rec=null;if(!got)demoScore()};
+    rec.onend=()=>{rec=null;L.rec=false;if(got)render();else if(!L.shadow)demoScore()};
+    rec.start();
+  }catch(e){rec=null;setTimeout(demoScore,1200)}
+}
+
+/* ---------- 안전평가 ---------- */
+const QZ=[
+ {q:'용접 작업 중 화재감시자의 역할로 올바르지 않은 것은?',t:['Vai trò nào KHÔNG đúng với người giám sát hỏa hoạn khi hàn?','Manakah yang BUKAN tugas pengawas kebakaran saat pengelasan?',"Payvandlashda yong'in kuzatuvchisining vazifasi BO'LMAGANI qaysi?",'Which is NOT a duty of the fire watch during welding?'],
+  o:[['작업 반경 11m 이내 가연물 제거',['Dọn vật liệu dễ cháy trong bán kính 11m','Singkirkan bahan mudah terbakar dalam radius 11m',"11 m radiusdagi yonuvchi narsalarni olib tashlash",'Remove combustibles within 11 m']],
+     ['소화기 비치 상태 확인',['Kiểm tra bình chữa cháy','Periksa alat pemadam api',"O't o'chirgichni tekshirish",'Check the fire extinguisher']],
+     ['작업 중 자리를 비우고 다른 자재 운반',['Rời vị trí để đi chuyển vật tư khác','Meninggalkan posisi untuk mengangkut material',"Joyni tashlab, boshqa material tashish",'Leave the post to carry other materials']],
+     ['비상 대피로 확보 및 상시 감시',['Đảm bảo lối thoát hiểm và giám sát liên tục','Pastikan jalur evakuasi dan awasi terus',"Evakuatsiya yo'lini ochiq tutish va doim kuzatish",'Keep the exit clear and watch continuously']]],a:2,topic:'화재감시자 임무'},
+ {q:'밀폐공간에 들어가기 전 적정 산소농도는?',t:['Nồng độ oxy thích hợp trước khi vào không gian kín là?','Kadar oksigen yang aman sebelum masuk ruang terbatas?',"Yopiq joyga kirishdan oldin xavfsiz kislorod miqdori?",'Safe oxygen level before entering a confined space?'],
+  o:[['15% 이상',['Từ 15% trở lên','15% atau lebih',"15% va undan ko'p",'15% or more']],
+     ['18% 이상 23.5% 미만',['Từ 18% đến dưới 23,5%','18% hingga di bawah 23,5%',"18% dan 23,5% gacha",'18% to under 23.5%']],
+     ['25% 이상',['Từ 25% trở lên','25% atau lebih',"25% va undan ko'p",'25% or more']],
+     ['측정할 필요 없음',['Không cần đo','Tidak perlu diukur',"O'lchash shart emas",'No need to measure']]],a:1,topic:'밀폐공간 산소농도'},
+ {q:'가스 호스의 누설을 점검하는 올바른 방법은?',t:['Cách đúng để kiểm tra rò rỉ ống khí?','Cara benar memeriksa kebocoran selang gas?',"Gaz shlangidagi sizib chiqishni to'g'ri tekshirish usuli?",'The correct way to check a gas hose for leaks?'],
+  o:[['라이터 불꽃을 대 본다',['Đưa lửa bật lửa lại gần','Dekatkan api korek','Zajigalka olovini yaqinlashtirish','Hold a lighter flame to it']],
+     ['비눗물을 발라 거품을 확인한다',['Bôi nước xà phòng, xem có bọt không','Oleskan air sabun, lihat gelembung',"Sovunli suv surtib, pufakni ko'rish",'Apply soapy water and look for bubbles']],
+     ['냄새로만 확인한다',['Chỉ ngửi mùi','Hanya dicium baunya',"Faqat hidlab ko'rish",'Only check by smell']],
+     ['손으로 만져 본다',['Sờ bằng tay','Raba dengan tangan',"Qo'l bilan ushlab ko'rish",'Touch it by hand']]],a:1,topic:'가스 누설 점검'},
+ {q:'도장 작업장(유기용제) 근처에서 금지되는 행동은?',t:['Hành động bị cấm gần khu vực sơn (dung môi)?','Tindakan terlarang di dekat area pengecatan (pelarut)?',"Bo'yoq ishlari (erituvchi) yaqinida taqiqlangan harakat?",'What is prohibited near painting (solvent) areas?'],
+  o:[['방독마스크 착용',['Đeo mặt nạ phòng độc','Memakai masker gas','Protivogaz kiyish','Wearing a respirator']],
+     ['환기 장치 가동',['Bật thiết bị thông gió','Menyalakan ventilasi','Ventilyatsiyani yoqish','Running ventilation']],
+     ['흡연 및 불꽃 작업',['Hút thuốc và làm việc có lửa','Merokok dan pekerjaan api',"Chekish va olovli ishlar",'Smoking and hot work']],
+     ['용제 용기 뚜껑 닫기',['Đậy nắp thùng dung môi','Menutup wadah pelarut',"Erituvchi idishini yopish",'Closing solvent containers']]],a:2,topic:'유기용제 화재 예방'},
+ {q:'불이 난 것을 발견했을 때 가장 먼저 할 행동은?',t:['Khi phát hiện cháy, việc đầu tiên cần làm là?','Saat melihat kebakaran, apa yang pertama dilakukan?',"Yong'inni ko'rganda birinchi navbatda nima qilish kerak?",'What do you do first when you discover a fire?'],
+  o:[['“불이야!” 크게 외쳐 주변에 알린다',['Hô to “Cháy!” để báo mọi người','Berteriak “Kebakaran!” untuk memberi tahu','“Yong‘in!” deb baland ovozda xabar berish','Shout “Fire!” to alert everyone']],
+     ['혼자 끝까지 끄려고 한다',['Cố một mình dập lửa đến cùng','Mencoba memadamkan sendiri sampai habis',"Yolg'iz o'zi oxirigacha o'chirishga urinish",'Keep trying to put it out alone']],
+     ['엘리베이터로 대피한다',['Thoát bằng thang máy','Evakuasi dengan lift','Lift orqali evakuatsiya','Evacuate by elevator']],
+     ['개인 짐부터 챙긴다',['Lấy đồ cá nhân trước','Ambil barang pribadi dulu',"Avval shaxsiy narsalarni olish",'Grab personal belongings first']]],a:0,topic:'화재 발견 시 행동'}];
+let Q={i:0,sel:[],end:0,phase:'intro',score:0,wrong:[]};
+let qTimer=null,sigPts=0;
+function tickQuiz(){
+  if(Q.phase!=='q'){clearInterval(qTimer);qTimer=null;return}
+  const left=Math.max(0,Math.round((Q.end-Date.now())/1000));
+  const el=$('#qtime');if(el)el.textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;
+  if(left<=0){toast('시간이 끝나 자동 제출됩니다');finishQuiz()}
+}
+function finishQuiz(){
+  clearInterval(qTimer);qTimer=null;
+  Q.wrong=QZ.map((q,i)=>Q.sel[i]===q.a?null:i).filter(i=>i!==null);
+  Q.score=(QZ.length-Q.wrong.length)*20;Q.phase='result';
+  if(Q.score<70)S.feed.unshift({kind:'fail',at:Date.now(),c:'화재·폭발 예방 평가',score:Q.score});
+  save();render();scrollTo(0,0);
+}
+function vQuiz(){
+  const now=new Date();const qtr=Math.floor(now.getMonth()/3)+1;
+  const head=`<div class="card"><div class="between"><span class="chip c-or">${ms('verified')}법정의무 교육평가</span>${Q.phase==='q'?`<span class="chip c-red" style="font-size:13px">${ms('timer')}<span id="qtime">10:00</span></span>`:''}</div>
+   <h2 style="font-size:20px;margin-top:10px">${now.getFullYear()}년 ${qtr}분기 특별안전보건교육 평가</h2><div class="sub">조선업 화재·폭발 예방 · 5문항 · 70점 이상 합격</div>
+   ${Q.phase==='q'?`<div class="row" style="margin-top:10px"><div class="bar" style="flex:1"><i style="width:${(Q.i+1)/5*100}%"></i></div><b style="font-size:13px;color:var(--ordd)">문항 ${Q.i+1}/5</b></div>`:''}</div>`;
+  if(Q.phase==='intro'){
+    if(S.signed)return head+`<div class="card" style="text-align:center"><span class="ms fill" style="font-size:54px;color:var(--gr);width:auto">task_alt</span><h3 style="font-size:20px;margin:6px 0">이수 완료 · ${S.signed.score}점</h3><p class="mut" style="margin:0 0 14px">${esc(S.signed.time)} 전자서명 제출됨<br>인증코드 #${esc(S.signed.code)}</p><a class="btn bd" href="#passport" style="text-decoration:none">${ms('verified_user')}안전패스에서 확인</a><button class="btn bo" style="margin-top:12px" data-act="qstart">${ms('replay')}다시 응시 (시연)</button></div>`;
+    return head+`<div class="card"><h3 style="font-size:17px;margin-bottom:8px">응시 안내</h3>
+      <div class="mem">${ms('timer')}<span>제한시간 10분 · 문항당 20점</span></div>
+      <div class="mem">${ms('translate')}<span>모든 문항에 ${S.lang==='ko'?'모국어':esc(lang().n)} 자막이 함께 나와요</span></div>
+      <div class="mem">${ms('draw')}<span>합격하면 전자서명 후 관리자에게 자동 전송</span></div>
+      <button class="btn bp" style="margin-top:16px" data-act="qstart">${ms('play_circle')}평가 시작하기</button></div>`;
+  }
+  if(Q.phase==='q'){
+    const q=QZ[Q.i];const s=Q.sel[Q.i];
+    return head+`<div class="card"><div class="between"><span class="chip c-blue">${ms('psychology')}상황판단 문항</span><button class="ibtn" data-act="say" data-t="${esc(q.q)}" aria-label="문제 듣기">${ms('volume_up')}</button></div>
+      <h3 style="font-size:19px;line-height:1.4;margin-top:6px">Q. ${esc(q.q)}</h3>${sub(q.t)}
+      ${q.o.map((o,i)=>`<button class="opt ${s===i?'sel':''}" data-act="qsel" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span><span class="otxt" style="display:block">${esc(o[0])}</span>${sub(o[1])}</span></button>`).join('')}</div>
+      <div class="row" style="gap:10px">${Q.i>0?`<button class="btn bo" style="width:96px" data-act="qprev" aria-label="이전">${ms('arrow_back')}</button>`:''}
+      <button class="btn bp" data-act="qnext" ${s===undefined?'disabled':''}>${Q.i<4?'다음 문항':'답안 제출'} ${ms('arrow_forward')}</button></div>`;
+  }
+  if(Q.phase==='result'){
+    const pass=Q.score>=70;
+    const wrongs=Q.wrong.map(i=>`<div class="mem" style="align-items:flex-start;background:#fff7ed">${ms('lightbulb')}<div><b style="font-size:14px">${esc(QZ[i].q)}</b><div style="font-size:13px;margin-top:2px">정답: ${esc(QZ[i].o[QZ[i].a][0])}</div>${sub(QZ[i].o[QZ[i].a][1])}</div></div>`).join('');
+    return head+`<div class="card" style="background:${pass?'var(--gr)':'var(--red)'};color:#fff"><div class="between"><div class="row">${ms(pass?'emoji_events':'replay','fill')}<h3 style="font-size:20px">${pass?'평가 합격!':'불합격 — 재응시 필요'}</h3></div><b class="disp" style="font-size:28px">${Q.score}점</b></div>
+      <p style="margin:8px 0 0;font-size:14px;opacity:.95">${pass?'기준 70점 이상 통과. 아래에서 전자서명을 완료하세요.':'70점 이상이면 합격입니다. 틀린 문제를 확인하고 다시 도전하세요.'}</p></div>
+      ${wrongs?`<div class="card"><h3 style="font-size:16px">틀린 문제 다시 보기</h3>${wrongs}</div>`:''}
+      ${pass?sigBlock():`<button class="btn bp" data-act="qstart">${ms('replay')}다시 응시하기</button>`}`;
+  }
+  return head;
+}
+function sigBlock(){
+  const now=new Date();
+  return `<div class="card"><div class="between"><h3 style="font-size:17px" class="row">${ms('draw')}교육 이수 확인 전자서명</h3><button class="sbtn" data-act="sigclear">${ms('refresh')}다시 서명</button></div>
+   <div class="say" style="font-size:14px;line-height:1.55">본인은 산업안전보건법 제29조에 따른 특별안전보건교육을 성실히 이수하였음을 확인합니다.${sub(U.sign)}</div>
+   <div class="pad" id="pad"><canvas id="sig"></canvas><div class="ph" id="sigph">여기에 손가락으로 서명하세요</div></div>
+   <div class="stamp"><span>${ms('schedule')} 서명 시각: <b id="sigtime">${fmt(now)} KST</b></span><span>${ms('location_on')} 현장: 경남 거제 조선소 건조 2독 (시연 데이터)</span></div>
+   <div class="mem" style="margin-top:12px">${avatar('김현수','#334155')}<div><b>김현수 현장안전감독관</b><div class="mut" style="font-size:12.5px">안전1팀 · 제출 즉시 감독관 화면에 반영</div></div></div></div>
+   <button class="btn bp" id="sigsend" data-act="sigsend" disabled>${ms('send')}전자서명 완료 및 관리자 전송</button>`;
+}
+function initPad(){
+  const c=$('#sig');if(!c)return;sigPts=0;
+  const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;
+  const g=c.getContext('2d');g.scale(d,d);g.lineWidth=2.6;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#0f172a';
+  let down=false;const pos=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  c.onpointerdown=e=>{down=true;c.setPointerCapture(e.pointerId);const[x,y]=pos(e);g.beginPath();g.moveTo(x,y);$('#sigph').style.display='none'};
+  c.onpointermove=e=>{if(!down)return;const[x,y]=pos(e);g.lineTo(x,y);g.stroke();sigPts++;if(sigPts>15){const b=$('#sigsend');if(b)b.disabled=false}};
+  c.onpointerup=c.onpointercancel=()=>{down=false};
+}
+
+/* ---------- 안전패스 ---------- */
+const BASEREC=[
+ {c:'밀폐공간 질식 재해 예방',d:'선체 이중저 가스 측정 및 환기 수칙',score:95,date:'2026.10.15',tag:'법정 의무교육 인정',i:'masks'},
+ {c:'크레인 줄걸이 및 신호수 수칙',d:'골리앗 크레인 중량물 인양 신호 체계',score:90,date:'2026.10.01',tag:'고용보험 환급과정 승인',i:'precision_manufacturing'}];
+const RV=[
+ {q:'비계 사다리를 오르내릴 때 올바른 안전고리 사용법은?',t:['Cách dùng móc an toàn đúng khi leo thang giàn giáo?','Cara benar memakai kait pengaman saat naik tangga perancah?',"Havoza narvonida xavfsizlik ilgagini to'g'ri ishlatish?",'Correct hook use when climbing a scaffold ladder?'],
+  o:['1개만 가끔 걸고 빠르게 이동한다','2개를 번갈아 걸어 항상 1개 이상 체결한다','2m 미만에서는 걸지 않는다'],a:1},
+ {q:'안전대 고리는 어디에 거는 것이 맞나요?',t:['Nên móc dây an toàn ở đâu?','Di mana kait pengaman harus dipasang?',"Xavfsizlik ilgagi qayerga ilinadi?",'Where should you attach the lanyard hook?'],
+  o:['허리보다 높은 튼튼한 구조물','발밑의 난간','흔들리는 배관'],a:0},
+ {q:'강풍(10분 평균 풍속 10m/s 이상)이 불 때 고소작업은?',t:['Khi gió mạnh (≥10m/s), làm việc trên cao thì sao?','Saat angin kencang (≥10m/s), pekerjaan di ketinggian?',"Kuchli shamolda (≥10 m/s) balandlikdagi ish?",'High-place work during strong wind (≥10 m/s)?'],
+  o:['작업을 중지한다','빨리 끝낸다','안전대를 풀고 빨리 이동한다'],a:0}];
+let R={i:0,right:0,picked:null};
+let qrT=null,qrLeft=180,qrSeed=Date.now();
+function qrSvg(seed){
+  let x=seed%2147483647||7;const rnd=()=>(x=x*16807%2147483647)/2147483647;const n=21,c=[];
+  const fin=(r,cl)=>r<7&&cl<7||r<7&&cl>=n-7||r>=n-7&&cl<7;
+  for(let r=0;r<n;r++)for(let cl=0;cl<n;cl++){if(fin(r,cl))continue;if(rnd()>.52)c.push(`M${cl} ${r}h1v1h-1z`)}
+  const f=(a,b)=>`<rect x="${a}" y="${b}" width="7" height="7" fill="#0f172a"/><rect x="${a+1}" y="${b+1}" width="5" height="5" fill="#fff"/><rect x="${a+2}" y="${b+2}" width="3" height="3" fill="#0f172a"/>`;
+  return `<svg class="qr" viewBox="-1 -1 23 23" role="img" aria-label="출입 인증 코드"><rect x="-1" y="-1" width="23" height="23" fill="#fff"/>${f(0,0)}${f(14,0)}${f(0,14)}<path d="${c.join('')}" fill="#0f172a"/></svg>`;
+}
+function tickQR(){
+  if(route()!=='passport'){clearInterval(qrT);qrT=null;return}
+  qrLeft--;if(qrLeft<=0){qrLeft=180;qrSeed=Date.now();const b=$('#qrwrap');if(b)b.innerHTML=qrSvg(qrSeed)}
+  const el=$('#qrleft');if(el)el.textContent=`${Math.floor(qrLeft/60)}:${String(qrLeft%60).padStart(2,'0')}`;
+}
+function vPassport(){
+  const recs=[...S.records,...BASEREC];
+  const fixed=S.review&&S.review.right===3;
+  const nx=new Date(new Date().getFullYear(),new Date().getMonth()+1,10);const dd=Math.ceil((nx-new Date())/864e5);
+  const weakTopics=S.signed&&S.signed.wrong&&S.signed.wrong.length?S.signed.wrong.map(i=>QZ[i].topic):[];
+  return `<div class="card row" style="padding:12px 14px;background:var(--soft)"><span style="width:10px;height:10px;border-radius:50%;background:var(--gr);flex:none"></span><b style="font-size:13.5px;flex:1">거제 조선소 현장 출입 인증 활성</b><span class="mut" style="font-size:12px">유효 ${new Date().getFullYear()}.12.31</span></div>
+  <section class="pp"><div class="between"><div><div class="disp" style="font-size:20px">SAFETY PASSPORT</div><div class="mut" style="font-size:12px">조선해양 안전보건 이수증 · Digital</div></div>
+   <span class="chip ${S.signed?'c-gr':'c-or'}">${S.signed?'100% 이수':'평가 1건 대기'}</span></div>
+   <div class="row" style="margin-top:14px">${avatar('Arjun Patel','#c2410c','🇮🇳')}<div><div class="disp" style="font-size:20px">Arjun Patel</div><div class="mut" style="font-size:12.5px">인도 · 선체용접 3팀 · 건조 2독 · 사번 SNG-2024-082</div></div></div>
+   <div class="qrbox"><div id="qrwrap">${qrSvg(qrSeed)}</div><div><b style="color:var(--ordd)" class="row">${ms('qr_code_scanner')}현장 게이트 패스</b><div class="mut" style="font-size:12.5px;margin-top:2px">출입 태그 시 안전교육 이수 자격을 확인합니다</div><div style="font-size:12.5px;font-weight:700;color:var(--ord);margin-top:4px">코드 갱신 <span id="qrleft">${Math.floor(qrLeft/60)}:${String(qrLeft%60).padStart(2,'0')}</span></div></div></div>
+   <div class="stats"><div class="mut">법정교육<b>${S.signed?'의무 충족':'1건 남음'}</b></div><div class="mut">고용보험 환급<b style="color:${S.signed?'#6ee7b7':'#fdba74'}">${S.signed?'요건 충족':'평가 대기'}</b></div><div class="mut">안전 마일리지<b>${S.points.toLocaleString()} pt</b></div></div></section>
+
+  <div class="between"><h3 class="hd">AI 취약영역 진단</h3><span class="chip c-or">개인별 분석</span></div>
+  ${fixed?`<div class="card" style="background:#ecfdf5"><div class="row">${ms('verified','fill')}<b style="color:var(--grd)">고소작업 안전대 규정 — 보완 완료 (3/3)</b></div><p class="mut" style="margin:6px 0 0;font-size:13px">맞춤 복습 퀴즈를 모두 맞혀 취약영역에서 해제됐어요.</p></div>`:
+  `<div class="card" style="background:#fef2f2"><div class="row" style="align-items:flex-start"><div class="aicon" style="background:var(--redd)">${ms('warning')}</div><div><span class="chip c-red">집중 재학습 권고 · 오답률 40%</span><h3 style="font-size:18px;margin-top:6px">고소작업 2줄 안전대 이중체결</h3><p style="margin:4px 0 0;font-size:13.5px">비계 이동 중 1개만 체결하는 실수가 잦아요. 현장 적발 시 즉시 퇴장 대상입니다.</p>${sub(U.weak)}</div></div>
+   <div style="background:#fff;border-radius:12px;padding:12px;margin-top:12px"><div class="between" style="font-size:13px;font-weight:700"><span>최근 관련 퀴즈 정답률</span><span style="color:var(--redd)">60% (3/5)</span></div><div class="bar" style="margin-top:8px;background:#fecaca"><i style="width:60%;background:var(--gr)"></i></div><div class="between mut" style="font-size:12px;margin-top:4px"><span>합격 기준 90%</span><span>${S.review?`최근 복습 ${S.review.right}/3`:''}</span></div></div>
+   <button class="btn bp" style="margin-top:14px" data-act="review">${ms('bolt')}3분 맞춤 복습 퀴즈</button></div>`}
+  ${weakTopics.length?`<div class="card"><b>최근 평가 오답 주제</b><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${weakTopics.map(t=>`<span class="chip c-or">${esc(t)}</span>`).join('')}</div></div>`:''}
+
+  <div class="between"><h3 class="hd">법정 교육 이수 타임라인</h3><span class="mut" style="font-size:12px">최근 3개월</span></div>
+  <div class="tl">${recs.map((r,k)=>`<div class="card"><div class="between" style="align-items:flex-start"><div><h3 style="font-size:16.5px">${esc(r.c)}</h3><div class="mut" style="font-size:12.5px">${esc(r.d)}</div></div><div style="text-align:right;flex:none"><b class="disp" style="font-size:22px;color:var(--ordd)">${r.score}점</b><div class="mut" style="font-size:12px">${esc(r.date)}</div></div></div>
+     <div class="between" style="margin-top:10px;background:var(--soft);border-radius:10px;padding:8px 10px"><span style="font-size:12.5px;font-weight:600" class="row">${ms('verified')}${esc(r.tag)}</span><button class="sbtn" data-act="cert" data-k="${k}">${ms('description')}이수증</button></div></div>`).join('')}</div>
+  <div class="card row" style="background:var(--soft)"><div class="aicon" style="background:#fff;color:var(--navy2)">${ms('calendar_month')}</div><div style="flex:1"><div class="mut" style="font-size:12px">다음 정기 안전교육</div><b>선박 도장작업 유기용제 취급 안전</b><div class="mut" style="font-size:12.5px">${day(nx)} · D-${dd}</div></div><button class="sbtn" data-act="remind" style="${S.remind?'background:#d1fae5;border-color:#6ee7b7':''}">${S.remind?ms('check')+'예약됨':'알림 예약'}</button></div>
+  <p class="demo">시연용 화면입니다. 이름·사번·점수는 예시 데이터예요.</p>`;
+}
+function openReview(){
+  R={i:0,right:0,picked:null};drawReview();
+}
+function drawReview(){
+  if(R.i>=RV.length){
+    S.review={right:R.right,at:Date.now()};if(R.right===3)S.points+=30;save();
+    openModal(`<div style="text-align:center"><span class="ms fill" style="font-size:56px;width:auto;color:${R.right===3?'var(--gr)':'var(--or)'}">${R.right===3?'verified':'replay'}</span><h3 style="font-size:21px;margin:6px 0">${R.right}/3 정답</h3><p class="mut">${R.right===3?'취약영역에서 해제됐어요. +30 pt':'한 번 더 풀어 3문항을 모두 맞혀 보세요.'}</p><button class="btn bp" data-act="closem">확인</button></div>`);render();return}
+  const q=RV[R.i];
+  openModal(`<div class="mhead"><h3>3분 원포인트 퀴즈</h3><button class="ibtn" data-act="closem" aria-label="닫기">${ms('close')}</button></div>
+   <span class="chip c-blue">문항 ${R.i+1} / 3 · 고소 안전대 규정</span><h3 style="font-size:18px;margin-top:10px;line-height:1.4">${esc(q.q)}</h3>${sub(q.t)}
+   ${q.o.map((o,i)=>`<button class="opt ${R.picked===null?'':i===q.a?'ok':R.picked===i?'no':''}" data-act="rvsel" data-i="${i}" ${R.picked!==null?'disabled':''}><span class="k">${'ABC'[i]}</span><span class="otxt">${esc(o)}</span></button>`).join('')}
+   ${R.picked!==null?`<p style="font-weight:700;color:${R.picked===q.a?'var(--grd)':'var(--redd)'}">${R.picked===q.a?'정답이에요!':'정답은 '+'ABC'[q.a]+'입니다.'} ${esc(tr(R.picked===q.a?U.right:U.wrong))}</p><button class="btn bp" data-act="rvnext">${R.i<2?'다음 문항':'결과 보기'}</button>`:''}`);
+}
+
+/* ---------- 관리자 ---------- */
+const BASEFEED=[
+ {n:'Nguyen Van Minh',f:'🇻🇳',job:'취부/용접',c:'밀폐구역 질식안전',m:6,score:100,code:'VN-8842',col:'#0e7490'},
+ {n:'Budi Santoso',f:'🇮🇩',job:'선박배관',c:'고소작업 추락방지',m:13,score:95,code:'ID-3129',col:'#7c3aed'},
+ {n:'Rustam Kamilov',f:'🇺🇿',job:'도장/방청',c:'유기용제 화재예방',m:24,score:90,code:'UZ-7721',col:'#0369a1'},
+ {n:'Tran Quoc Bao',f:'🇻🇳',job:'비계설치',c:'비계하중 및 안전고리',m:40,score:60,code:'',col:'#b45309'}];
+const T0=Date.now();
+function vAdmin(){
+  const signed=S.signed?1:0;
+  const done=1168+signed,total=1240,rate=(done/total*100).toFixed(1),pending=18-signed;
+  const nats=[['🇻🇳','베트남',520,510],['🇮🇩','인도네시아',310,295],['🇺🇿','우즈베키스탄',220,200],['🌐','기타 (인도·필리핀·네팔)',190,163+signed]];
+  const mine=S.feed.map(f=>{
+    if(f.kind==='sos')return '';
+    const ok=f.kind!=='fail';const lab=f.kind==='sign'?`서명완료 (${f.score}점)`:f.kind==='lesson'?`학습완료 (${f.score}%)`:`재응시 필요 (${f.score}점)`;
+    return `<div class="feed">${avatar('Arjun Patel','#c2410c','🇮🇳')}<div style="flex:1"><div class="row" style="gap:6px"><b class="ellip">Arjun Patel</b><span class="chip c-blue">선체용접</span></div><div class="mut ellip" style="font-size:12.5px">${esc(f.c)} · ${ago(f.at)}</div></div><div style="text-align:right;flex:none"><span class="chip ${ok?'c-gr':'c-red'}">${ms(ok?(f.kind==='sign'?'draw':'school'):'refresh')}${lab}</span>${f.code?`<div class="mut" style="font-size:11.5px;margin-top:3px">#${esc(f.code)}</div>`:''}</div></div>`}).join('');
+  const base=BASEFEED.map(f=>`<div class="feed">${avatar(f.n,f.col,f.f)}<div style="flex:1"><div class="row" style="gap:6px"><b class="ellip">${esc(f.n)}</b><span class="chip c-blue">${esc(f.job)}</span></div><div class="mut ellip" style="font-size:12.5px">${esc(f.c)} · ${ago(T0-f.m*60000)}</div></div><div style="text-align:right;flex:none"><span class="chip ${f.code?'c-gr':'c-red'}">${ms(f.code?'draw':'refresh')}${f.code?`서명완료 (${f.score}점)`:`재응시 필요 (${f.score}점)`}</span><div class="mut" style="font-size:11.5px;margin-top:3px">${f.code?'#'+f.code:'서명 대기중'}</div></div></div>`).join('');
+  const sos=S.sos?`<div class="sosbar" style="${S.sos.status==='ack'?'background:#334155;box-shadow:0 4px 0 #0f172a':''}"><div class="row">${ms('e911_emergency','fill')}<b style="font-size:17px">${S.sos.status==='ack'?'긴급 호출 처리 중':'긴급 SOS 수신'}</b><span class="chip" style="background:rgba(255,255,255,.2);color:#fff;margin-left:auto">${ago(S.sos.at)}</span></div>
+     <p style="margin:6px 0 10px;font-size:14px">Arjun Patel (인도 · 선체용접 3팀) · 건조 2독 · 모국어: 힌디어/영어</p>
+     ${S.sos.status==='ack'?`<button class="btn bo" data-act="sosclose">${ms('check')}조치 완료로 종료</button>`:`<button class="btn bo" data-act="sosack" style="color:var(--redd)">${ms('directions_run')}확인 · 출동 지시</button>`}</div>`:'';
+  return `${sos}<div class="card between" style="background:var(--soft)"><div class="row"><span style="width:12px;height:12px;border-radius:50%;background:var(--gr);flex:none"></span><div><h3 style="font-size:18px">거제조선소 안전본부 1현장</h3><div class="mut" style="font-size:12.5px">${new Date().getMonth()+1}월 정기 외국인 안전교육 관리</div></div></div><button class="ibtn" style="background:var(--soft2)" data-act="sync" aria-label="새로고침">${ms('sync')}</button></div>
+  <div class="between"><h3 class="hd">핵심 안전·행정 지표</h3><span class="mut" style="font-size:12px">실시간 집계</span></div>
+  <div class="kpis">
+   <div class="card"><div class="between mut" style="font-size:12.5px">전체 외국인 근로자${ms('groups')}</div><div class="kv">${total.toLocaleString()}<small style="font-size:14px">명</small></div><div style="font-size:12px;color:var(--grd);font-weight:600">12개 국적 현장배치</div></div>
+   <div class="card"><div class="between mut" style="font-size:12.5px">금월 이수율${ms('verified')}</div><div class="kv" style="color:var(--grd)">${rate}%</div><div style="font-size:12px;color:var(--grd);font-weight:600">${done.toLocaleString()}명 이수</div></div>
+   <div class="card"><div class="between mut" style="font-size:12.5px">평가 미이수${ms('warning')}</div><div class="kv" style="color:var(--redd)">${pending}<small style="font-size:14px">명</small></div><div style="font-size:12px;color:var(--ord);font-weight:600">${S.pushed?'모국어 독려 발송됨':'모국어 독려 발송 가능'}</div></div>
+   <div class="card"><div class="between mut" style="font-size:12.5px">고용보험 예상 환급${ms('payments')}</div><div class="kv" style="color:var(--ordd)">₩${(42.5+signed*0.04).toFixed(2)}M</div><div style="font-size:12px;color:var(--grd);font-weight:600">이수 인원 기준 추정</div></div></div>
+  <div class="card" style="background:var(--soft)"><div class="row" style="align-items:flex-start"><div class="aicon" style="background:var(--ordd)">${ms('document_scanner')}</div><div><div class="row" style="flex-wrap:wrap;gap:6px"><span class="chip c-or">고용노동부/공단 제출 규격</span><span class="chip c-gr">전자서명 ${(1168+signed).toLocaleString()}건</span></div><h3 style="font-size:18px;margin-top:6px">법정 직무안전교육 실시대장</h3><p class="mut" style="font-size:13px;margin:4px 0 0">출석 · 모국어 평가점수 · 전자서명 증빙을 한 장의 실시대장으로 묶어요.</p></div></div>
+   <div class="duo" style="margin:14px 0 0"><button class="btn bo" style="font-size:14px" data-act="ledger">${ms('visibility')}실시대장 보기</button><button class="btn bp" style="font-size:14px" data-act="submit" ${S.submitted?'disabled':''}>${ms(S.submitted?'check':'forward_to_inbox')}${S.submitted?'제출 대기열 등록됨':'공단 제출 준비'}</button></div></div>
+  <div class="card"><div class="between"><div><h3 style="font-size:17px">국적별 안전교육 이수율</h3><div class="mut" style="font-size:12.5px">모국어 번역 학습 성취도</div></div><span class="chip c-blue">4개 그룹</span></div>
+   ${nats.map(([f,n,t,d])=>{const p=Math.round(d/t*100);return `<div class="nat"><div class="between"><span>${f} <b>${n}</b> <span class="mut">(${t}명)</span></span><span style="white-space:nowrap;font-weight:700;color:${p>=95?'var(--grd)':p>=90?'var(--ord)':'var(--mut)'}">${d}명 · ${p}%</span></div><div class="bar"><i style="width:${p}%;background:${p>=95?'var(--gr)':p>=90?'var(--or)':'#475569'}"></i></div></div>`}).join('')}</div>
+  <div class="between"><div><h3 class="hd" style="margin-bottom:0">실시간 평가 및 전자서명 피드</h3><div class="mut" style="font-size:12.5px;margin:0 2px 10px">근로자 앱 응시 내역이 바로 들어와요</div></div></div>
+  <div class="card" style="padding:4px 14px">${mine}${base}</div>
+  <div class="card" style="background:var(--soft)"><div class="row" style="align-items:flex-start"><div class="aicon" style="background:var(--or)">${ms('campaign')}</div><div><h3 style="font-size:17px">미이수자 ${pending}명 일괄 독려</h3><p class="mut" style="font-size:13px;margin:2px 0 0">작업자별 모국어(VN·ID·UZ·EN) 독려 메시지와 학습 링크 포함</p></div></div>
+   <button class="btn bp" style="margin-top:14px" data-act="push" ${S.pushed?'disabled':''}>${ms(S.pushed?'task_alt':'send')}${S.pushed?'발송 완료 (근로자 앱 알림 확인)':'원터치 모국어 알림 발송'}</button></div>
+  <button class="btn bo" data-act="reset">${ms('restart_alt')}시연 처음부터 다시 (데이터 초기화)</button>
+  <p class="demo">근로자 수·이수율·환급액은 시연용 예시 데이터이며, Arjun의 활동만 실시간 반영됩니다.</p>`;
+}
+
+/* ---------- 홈 ---------- */
+function vHome(){
+  const days=['월','화','수','목','금','토'];
+  const team=[['Nguyen Van','용접 2반','보호구 점검 및 서약 완료',1,'#0e7490','🇻🇳'],['Rustam','도장 1반','가스측정 교육 수료',1,'#0369a1','🇺🇿'],['Budi','배관 1반','고소작업 교육 수료',1,'#7c3aed','🇮🇩'],['Joseph','비계 2반','크레인 신호 교육 수료',1,'#15803d','🇵🇭'],['Arjun (나)','용접 3반',S.todayDone?'밀폐구역 학습 완료':'오늘 학습 남음',S.todayDone,'#c2410c','🇮🇳']];
+  const doneN=team.filter(t=>t[3]).length;
+  const sosState=S.sos?(S.sos.status==='ack'?'관리자가 확인하고 출동 중':'관리자에게 전송됨 · 확인 대기'):'';
+  return `<section class="card"><div class="between" style="align-items:flex-start"><div><div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip c-blue">거제 조선소</span><span class="mut" style="font-size:12px">건조 2독 · 선체용접</span></div>
+    <h1 style="font-size:21px;margin-top:6px">안녕하세요, <span style="color:var(--ordd)">Arjun</span>님!</h1>${sub(U.greet)}</div>
+    <div class="aicon" style="background:var(--peach2);color:var(--ordd);border-radius:50%;width:44px;height:44px">${ms('engineering')}</div></div>
+   <div class="alert"><div class="aicon" style="background:var(--redd)">${ms('air')}</div><div style="flex:1"><div class="between"><b style="color:var(--redd)">강풍 주의보 (8.2m/s)</b><span class="chip c-red">위험</span></div>
+    <div style="font-size:14px;margin-top:2px">고소 비계 작업 시 안전고리 2중 체결 필수</div>${sub(U.wind)}
+    <div class="row" style="margin-top:8px;flex-wrap:wrap;gap:6px"><button class="sbtn" data-act="say" data-t="강풍 주의보. 고소 비계 작업 시 안전고리를 두 개 모두 체결하세요.">${ms('volume_up')}한국어</button>${S.lang!=='ko'?`<button class="sbtn" data-act="saynat" data-t="${esc(tr(U.wind))}">${ms('translate')}${esc(lang().c)}</button>`:''}</div></div></div></section>
+  <section class="card" style="background:var(--soft)"><div class="between"><div class="row"><div class="aicon" style="background:var(--peach2);color:var(--ord);border-radius:50%">${ms('local_fire_department','fill')}</div><div><div class="row" style="gap:6px"><b class="disp" style="font-size:20px">${S.todayDone?8:7}일 연속</b><span class="chip c-gr">안전 챔피언</span></div>${sub(U.streak)}</div></div>
+    <div style="text-align:right"><b class="disp" style="font-size:24px;color:var(--ordd)">${S.points.toLocaleString()}</b><div class="mut" style="font-size:11.5px">Safety Point</div></div></div>
+   <div class="week" id="weekRow">${days.map(d=>`<div><i>${ms('check')}</i>${d}</div>`).join('')}<div><i class="today ${S.todayDone?'ok':''}">${ms(S.todayDone?'check':'bolt')}</i><b style="color:var(--ordd)">오늘</b></div></div><div class="streak3d" id="streak3d"><div class="streakfallback">3D 안전 블록 불러오는 중…</div><span class="hint">좌우로 끌어 회전 · 블록을 눌러 확인</span></div><div class="streakcontrols"><button class="sbtn" id="streakReplay">${ms('replay')}쌓기 다시 보기</button><button class="sbtn" id="streakReset">${ms('center_focus_strong')}시점 초기화</button></div><div class="streakdetail" id="streakDetail" aria-live="polite">${S.todayDone?'오늘 블록까지 완성! 블록을 눌러 기록을 확인하세요.':'오늘 학습을 마치면 마지막 블록이 끼워져요.'}</div><a href="#learn" class="btn ${S.todayDone?'bg':'bp'}" style="margin-top:10px;text-decoration:none">${S.todayDone?'오늘 학습 완료 · 복습':'오늘의 블록 완성하기'}</a></section>
+  <section class="card"><div class="between"><span class="chip c-red">${ms('timer')}현장 투입 전 필수${tr(U.must)?' · '+esc(tr(U.must)):''}</span><span class="mut" style="font-size:12px">약 5분</span></div>
+   <div class="row" style="margin-top:12px;align-items:flex-start"><div style="width:84px;height:84px;border-radius:12px;overflow:hidden;flex:none;background:#cbd5e1">${HERO.replace('viewBox="0 0 400 210"','viewBox="150 40 210 170" preserveAspectRatio="xMidYMid slice" width="84" height="84"')}</div>
+    <div><h3 style="font-size:18px;line-height:1.35">밀폐구역 산소농도 & 질식 방지</h3>${sub(U.lesson)}<div style="font-size:12.5px;margin-top:4px;color:var(--grd);font-weight:600">산소 18% 이상 정상 · 5단계 레슨</div></div></div>
+   <a href="#learn" class="btn ${S.todayDone?'bg':'bp'}" style="margin-top:14px;text-decoration:none">${ms(S.todayDone?'task_alt':'play_circle')}${S.todayDone?'오늘 학습 완료 · 복습하기':'오늘의 5분 안전학습 시작'}</a></section>
+  <div class="duo">
+   <button class="card" style="text-align:left;background:var(--soft)" data-act="crane"><div class="between"><span class="aicon" style="background:#fff;color:var(--navy2)">${ms('pan_tool')}</span><span class="mut" style="font-size:11.5px">3초 복습</span></div><b style="display:block;margin-top:10px;font-size:15.5px">크레인 수신호</b>${sub(U.crane)}<span style="display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ordd)">손동작 복습하기 →</span></button>
+   <div class="card sos"><div class="between"><span class="aicon" style="background:rgba(255,255,255,.18)">${ms('e911_emergency')}</span><span class="chip" style="background:rgba(255,255,255,.2);color:#fff">긴급</span></div><b style="display:block;margin-top:10px;font-size:15.5px">현장 긴급 SOS</b><div style="font-size:12px;opacity:.9;margin:2px 0 8px">${esc(tr(U.sos)||'길게 눌러 관리자 호출')}</div>
+    ${sosState?`<div style="background:#fff;color:var(--redd);border-radius:12px;padding:10px;font-size:12.5px;font-weight:700">${ms(S.sos.status==='ack'?'directions_run':'schedule')} ${sosState}</div>`:`<button class="hold" id="hold" aria-label="길게 눌러 긴급 호출"><s id="holdfill"></s><span>${ms('touch_app')} 길게 누르기</span></button>`}</div></div>
+  <label class="card row" style="background:var(--soft2);cursor:pointer" for="camIn" tabindex="0"><div class="aicon" style="background:var(--ordd);width:52px;height:52px;border-radius:14px">${ms('photo_camera')}</div><div style="flex:1"><div class="row" style="gap:6px"><b style="font-size:16px">AI 안전 번역 & 신고</b><span class="chip c-gr">시연</span></div><div class="mut" style="font-size:13px">모르는 한국어 표지판이나 위험 현장을 찍으면 모국어로 설명해요.</div>${sub(U.scan)}</div>${ms('arrow_forward')}</label>
+  <section class="card"><div class="between"><h3 style="font-size:17px">우리 조 안전준비 현황</h3><b style="color:var(--grd);font-size:13px">${doneN}/5명 완료</b></div>
+   ${team.map(t=>`<div class="mem">${avatar(t[0],t[4],t[5])}<div style="flex:1"><b>${esc(t[0])} <span class="mut" style="font-weight:500;font-size:13px">(${t[1]})</span></b><div class="mut" style="font-size:12.5px">${esc(t[2])}</div></div><span class="ms ${t[3]?'fill':''}" style="color:${t[3]?'var(--gr)':'#94a3b8'}">${t[3]?'check_circle':'pending'}</span></div>`).join('')}</section>`;
+}
+/* SOS 길게 누르기 → 5초 취소 카운트다운 */
+let holdRaf=null,holdStart=0,sosT=null,sosLeft=5;
+function bindHold(){
+  const h=$('#hold');if(!h)return;const fill=$('#holdfill');
+  const stop=()=>{cancelAnimationFrame(holdRaf);holdRaf=null;if(fill)fill.style.width='0'};
+  h.onpointerdown=e=>{e.preventDefault();holdStart=performance.now();const step=t=>{const p=Math.min(1,(t-holdStart)/1500);fill.style.width=p*100+'%';if(p<1)holdRaf=requestAnimationFrame(step);else{stop();startSOS()}};holdRaf=requestAnimationFrame(step)};
+  h.onpointerup=h.onpointerleave=h.onpointercancel=()=>{if(holdRaf){stop();toast('1.5초 이상 길게 눌러야 호출돼요')}};
+  h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();startSOS()}};
+}
+function startSOS(){
+  sosLeft=5;try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}
+  const draw=()=>openModal(`<div style="text-align:center"><span class="chip c-red">${ms('e911_emergency')}긴급 호출 준비</span><div class="big" id="soscount">${sosLeft}</div><p style="font-weight:700;margin:0">초 후 안전관리자에게 위치와 함께 전송됩니다</p><p class="mut" style="font-size:13px">잘못 눌렀다면 지금 취소하세요</p><button class="btn bd" data-act="soscancel">${ms('close')}취소</button></div>`,true);
+  draw();clearInterval(sosT);
+  sosT=setInterval(()=>{sosLeft--;const c=$('#soscount');if(c)c.textContent=sosLeft;if(sosLeft<=0){clearInterval(sosT);sendSOS()}},1000);
+}
+function sendSOS(){
+  S.sos={at:Date.now(),status:'sent'};S.feed.unshift({kind:'sos',at:Date.now()});save();
+  openModal(`<div class="mhead"><h3 class="row" style="color:var(--redd)">${ms('task_alt','fill')}관리자에게 전송됨</h3><button class="ibtn" data-act="closem" aria-label="닫기">${ms('close')}</button></div>
+   <p class="mut" style="margin-top:0">관리자 탭에서 수신 화면을 확인할 수 있어요. 안전실 직통: 055-000-0000 (예시)</p>
+   <div class="say"><span class="chip c-or">${ms('record_voice_over')}지금 한국어로 크게 말하세요</span>
+    ${[P.help,P.stop].map(p=>`<div class="between" style="margin-top:12px"><div><q style="font-size:19px">${esc(p.ko)}</q>${sub(p.t)}</div><button class="ibtn" style="background:#fff" data-act="say" data-t="${esc(p.ko)}" aria-label="듣기">${ms('volume_up')}</button></div>`).join('')}</div>
+   <button class="btn bp" style="margin-top:14px" data-act="closem">확인</button>`);
+  render();
+}
+
+/* ---------- 모달 ---------- */
+function openModal(html,lock=false){$('#mroot').innerHTML=`<div class="scrim" ${lock?'':'data-act="scrim"'}><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`}
+function closeModal(){$('#mroot').innerHTML=''}
+
+/* ---------- 라우팅 ---------- */
+const VIEWS={home:[vHome,'HOME'],learn:[vLearn,'LEARN'],quiz:[vQuiz,'QUIZ & SIGN'],passport:[vPassport,'PASSPORT'],admin:[vAdmin,'ADMIN']};
+const route=()=>{const h=location.hash.slice(1);return VIEWS[h]?h:'home'};
+function render(){
+  const r=route();
+  $('#main').innerHTML=VIEWS[r][0]();
+  $('#hsub').textContent=VIEWS[r][1];
+  const l=lang();$('#hflag').textContent=l.f;$('#hcode').textContent=l.c;
+  $('#langbar').style.display=r==='admin'?'none':'flex';
+  $('#langbar').innerHTML=LANGS.map(x=>`<button class="lchip ${x.k===S.lang?'on':''}" data-act="setlang" data-k="${x.k}">${x.f} ${esc(x.n)}</button>`).join('');
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
+  $('#ndot').style.display=notis().length?'block':'none';
+  if(r==='home')bindHold();
+  window.mountSafetyShip?.(r==='home'?{done:S.todayDone}:null);
+  if(r==='quiz'&&Q.phase==='result'&&Q.score>=70)initPad();
+  if(r==='quiz'&&Q.phase==='q'){tickQuiz();if(!qTimer)qTimer=setInterval(tickQuiz,1000)}
+  if(r==='passport'&&!qrT)qrT=setInterval(tickQR,1000);
+}
+function notis(){
+  const n=[{i:'air',t:'강풍 주의보 (8.2m/s) — 고소작업 안전고리 2중 체결',s:U.wind}];
+  if(S.pushed&&!S.signed)n.unshift({i:'campaign',t:'관리자: 안전평가를 완료해 주세요',s:U.nudge,go:'quiz'});
+  if(S.sos&&S.sos.status==='ack')n.unshift({i:'directions_run',t:'긴급 호출을 관리자가 확인했습니다',s:null});
+  return n;
+}
+let lastR=route();
+addEventListener('hashchange',()=>{const r=route();if(r!==lastR){hideSheet();closeModal();try{speechSynthesis.cancel()}catch(e){}}lastR=r;render();scrollTo(0,0)});
+
+/* ---------- 동작 ---------- */
+const ACT={
+ setlang:a=>{S.lang=a.dataset.k;save();render()},
+ langmenu:()=>openModal(`<div class="mhead"><h3>언어 선택 · Language</h3><button class="ibtn" data-act="closem" aria-label="닫기">${ms('close')}</button></div>${LANGS.map(x=>`<button class="opt ${x.k===S.lang?'sel':''}" data-act="pickl" data-k="${x.k}"><span style="font-size:22px">${x.f}</span><span class="otxt">${esc(x.n)}</span></button>`).join('')}<p class="demo">근로자 화면은 한국어 + 모국어 자막, 관리자 화면은 한국어로 표시됩니다.</p>`),
+ pickl:a=>{S.lang=a.dataset.k;save();closeModal();render()},
+ notis:()=>openModal(`<div class="mhead"><h3>알림</h3><button class="ibtn" data-act="closem" aria-label="닫기">${ms('close')}</button></div>${notis().map(n=>`<div class="mem" style="align-items:flex-start">${ms(n.i)}<div style="flex:1"><b style="font-size:14px">${esc(n.t)}</b>${sub(n.s)}${n.go?`<a href="#${n.go}" class="sbtn" style="margin-top:8px;text-decoration:none">평가하러 가기</a>`:''}</div></div>`).join('')}`),
+ say:a=>speak(a.dataset.t,'ko-KR',route()==='learn'?L.rate:1),
+ saynat:a=>speak(a.dataset.t,lang().tts),
+ closem:closeModal,scrim:(a,e)=>{if(e.target===a)closeModal()},
+ sel:a=>{if(L.checked)return;L.sel=+a.dataset.i;render()},
+ pick:a=>{if(L.checked)return;const w=a.dataset.w;if(!L.order.includes(w)){L.order.push(w);render()}},
+ unpick:a=>{if(L.checked)return;L.order.splice(+a.dataset.j,1);render()},
+ rate:a=>{L.rate=+a.dataset.r;render();speak(STEPS[2].p.ko,'ko-KR',L.rate)},
+ mic:toggleMic,check:checkStep,next:nextStep,
+ relesson:()=>{resetLesson();render()},
+ refill:()=>{S.hearts=3;save();resetLesson();closeModal();render()},
+ qstart:()=>{Q={i:0,sel:[],end:Date.now()+600000,phase:'q',score:0,wrong:[]};render();scrollTo(0,0)},
+ qsel:a=>{Q.sel[Q.i]=+a.dataset.i;render()},
+ qprev:()=>{Q.i--;render()},
+ qnext:()=>{if(Q.i<4){Q.i++;render();scrollTo(0,0)}else finishQuiz()},
+ sigclear:()=>{initPad();const c=$('#sig');c.getContext('2d').clearRect(0,0,c.width,c.height);$('#sigph').style.display='grid';$('#sigsend').disabled=true},
+ sigsend:()=>{
+  const now=new Date();const code='IN-'+String(1000+Math.floor(Math.random()*9000));
+  S.signed={score:Q.score,time:fmt(now),code,wrong:Q.wrong};
+  S.records=S.records.filter(r=>r.c!=='조선업 화재·폭발 예방');
+  S.records.unshift({c:'조선업 화재·폭발 예방',d:'특별안전보건교육 평가 · 전자서명 제출',score:Q.score,date:day(now),tag:'전자서명 제출 · #'+code,i:'local_fire_department'});
+  S.feed.unshift({kind:'sign',at:Date.now(),c:'화재·폭발 예방 평가',score:Q.score,code});
+  S.points+=100;save();Q.phase='intro';toast('서명이 관리자에게 전송됐어요 (+100 pt)');location.hash='passport'},
+ review:openReview,
+ rvsel:a=>{R.picked=+a.dataset.i;if(R.picked===RV[R.i].a)R.right++;drawReview()},
+ rvnext:()=>{R.i++;R.picked=null;drawReview()},
+ remind:()=>{S.remind=!S.remind;save();render();toast(S.remind?'교육 전날 앱 알림을 드릴게요':'알림 예약을 취소했어요')},
+ cert:a=>{const r=[...S.records,...BASEREC][+a.dataset.k];
+  openModal(`<div class="mhead"><h3>전자 이수증</h3><button class="ibtn" data-act="closem" aria-label="닫기">${ms('close')}</button></div>
+   <div class="cert"><div class="mut" style="font-size:12px;letter-spacing:.04em">SAFELINGO · 안전보건교육 이수증</div><h3 style="font-size:20px;margin:10px 0 4px">${esc(r.c)}</h3><div class="mut" style="font-size:13px">${esc(r.d)}</div>
+   <table style="margin-top:14px"><tr><th>성명</th><td>Arjun Patel (SNG-2024-082)</td></tr><tr><th>소속</th><td>선체용접 3팀 · 건조 2독</td></tr><tr><th>점수</th><td>${r.score}점 (합격)</td></tr><tr><th>이수일</th><td>${esc(r.date)}</td></tr><tr><th>비고</th><td>${esc(r.tag)}</td></tr></table>
+   <p class="mut" style="font-size:12px;margin:12px 0 0">시연용 이수증 미리보기입니다.</p></div>`)},
+ crane:()=>{const sg=[['arrow_upward','올려!','집게손가락을 위로 하고 작은 원을 그린다',['Kéo lên!','Naikkan!','Ko\'tar!','Hoist up!']],['arrow_downward','내려!','팔을 아래로 뻗고 집게손가락으로 작은 원을 그린다',['Hạ xuống!','Turunkan!','Tushir!','Lower!']],['front_hand','비상정지!','양손을 들어 크게 좌우로 흔든다',['Dừng khẩn cấp!','Berhenti darurat!','Favqulodda to\'xta!','Emergency stop!']]];
+  openModal(`<div class="mhead"><h3>크레인 수신호 3초 복습</h3><button class="ibtn" data-act="closem" aria-label="닫기">${ms('close')}</button></div>${sg.map(s=>`<div class="mem" style="align-items:center"><div class="aicon" style="background:var(--navy);width:52px;height:52px;border-radius:14px">${ms(s[0])}</div><div style="flex:1"><b style="font-size:17px">${s[1]}</b>${sub(s[3])}<div class="mut" style="font-size:12.5px">${s[2]}</div></div><button class="ibtn" style="background:#fff" data-act="say" data-t="${s[1]}" aria-label="듣기">${ms('volume_up')}</button></div>`).join('')}<p class="demo">현장 신호수 지정 기준을 따르세요. 공정별 내용은 안전관리자와 협의해 확정합니다.</p>`)},
+ soscancel:()=>{clearInterval(sosT);closeModal();toast('긴급 호출을 취소했어요')},
+ sosack:()=>{S.sos.status='ack';save();render();toast('Arjun에게 "확인, 출동 중" 알림을 보냈어요')},
+ sosclose:()=>{S.sos=null;save();render()},
+ sync:()=>{render();toast('최신 데이터로 동기화했어요')},
+ ledger:()=>{const rows=[...S.feed.filter(f=>f.kind==='sign').map(f=>['Arjun Patel','🇮🇳','화재·폭발 예방',f.score,'#'+f.code]),...BASEFEED.filter(f=>f.code).map(f=>[f.n,f.f,f.c,f.score,'#'+f.code])];
+  openModal(`<div class="mhead"><h3>교육 실시대장 (미리보기)</h3><button class="ibtn" data-act="closem" aria-label="닫기">${ms('close')}</button></div><p class="mut" style="font-size:13px;margin-top:0">${day(new Date())} · 거제조선소 1현장 · 최근 서명 ${rows.length}건</p><div class="scroll"><table><tr><th>성명</th><th>과정</th><th class="n">점수</th><th>서명</th></tr>${rows.map(r=>`<tr><td>${r[1]} ${esc(r[0])}</td><td>${esc(r[2])}</td><td class="n">${r[3]}</td><td>${esc(r[4])}</td></tr>`).join('')}</table></div><p class="demo">실제 공단 제출 양식과 PDF 출력은 연동 단계에서 확정합니다.</p>`)},
+ submit:()=>{S.submitted=true;save();render();toast('제출 대기열에 등록했어요 (시연 — 실제 발송 없음)')},
+ push:()=>{S.pushed=true;save();render();toast('모국어 독려 알림을 보냈어요 — 홈의 알림 아이콘에서 확인')},
+ reset:()=>{S=JSON.parse(JSON.stringify(DEF));save();resetLesson();Q={i:0,sel:[],end:0,phase:'intro',score:0,wrong:[]};render();toast('시연 데이터를 초기화했어요')}
+};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;if(a.tagName==='A')return;const f=ACT[a.dataset.act];if(f)f(a,e)});
+$('#camIn').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);e.target.value='';
+  const nat=['Cấm vào không gian kín khi chưa đo khí','Dilarang masuk ruang terbatas sebelum ukur gas',"Gaz o'lchanmaguncha yopiq joyga kirish taqiqlanadi",'No entry to confined space before gas testing'];
+  openModal(`<div class="mhead"><h3>AI 안전 번역 결과</h3><button class="ibtn" data-act="closem" aria-label="닫기">${ms('close')}</button></div>
+   <img src="${url}" alt="촬영한 사진" style="width:100%;max-height:220px;object-fit:cover;border-radius:14px">
+   <div class="say"><span class="chip c-or">인식한 표지 문구 (예시)</span><q style="margin-top:8px;font-size:20px">밀폐공간 — 가스 측정 전 출입금지</q>${sub(nat)}
+    <div class="row" style="margin-top:10px;gap:6px"><button class="sbtn" data-act="say" data-t="밀폐공간. 가스 측정 전 출입금지">${ms('volume_up')}한국어</button>${S.lang!=='ko'?`<button class="sbtn" data-act="saynat" data-t="${esc(tr(nat))}">${ms('translate')}${lang().c}</button>`:''}</div></div>
+   <p class="demo">시연용 예시 결과입니다. 실제 이미지 인식은 AI 연동 후 제공됩니다.</p>
+   <button class="btn bd" style="margin-top:12px" data-act="closem">확인</button>`);
+});
+render();
+}
+</script>
+<script type="module">
+/* 7일 연속 안전 블록 — 계단으로 쌓이다가, 7일째 블록이 끼워지면 블록이 모여 배가 완성된다. */
+let THREE,cleanup=()=>{},generation=0,prevDone=null,introPlayed=false;
+const DAYS=['월','화','수','목','금','토','오늘'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=t=>Math.max(0,Math.min(1,t)),lerp=(a,b,t)=>a+(b-a)*t;
+const inOut=t=>t<.5?2*t*t:1-(-2*t+2)**2/2,out3=t=>1-(1-t)**3,in3=t=>t**3;
+const backOut=t=>{const c1=1.70158,c3=c1+1;return 1+c3*(t-1)**3+c1*(t-1)**2};
+const bounce=t=>{const n=7.5625,d=2.75;if(t<1/d)return n*t*t;if(t<2/d)return n*(t-=1.5/d)*t+.75;if(t<2.5/d)return n*(t-=2.25/d)*t+.9375;return n*(t-=2.625/d)*t+.984375};
+const SHIP_MSG='7일 연속 달성! 블록이 모여 안전선이 완성됐어요 🚢';
+function labelTex(text){
+  const c=document.createElement('canvas');c.width=128;c.height=64;const g=c.getContext('2d');
+  g.fillStyle='#fff';g.font='700 38px "Noto Sans KR","Apple SD Gothic Neo",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,64,34);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+window.mountSafetyShip=async function(state){
+  const token=++generation;cleanup();cleanup=()=>{};if(!state)return;
+  const host=document.getElementById('streak3d');if(!host)return;
+  const justDone=prevDone===false&&state.done;prevDone=state.done;
+  const fb=host.querySelector('.streakfallback');
+  try{THREE||=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}
+  catch(e){if(token===generation&&fb)fb.textContent='3D를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';return}
+  if(token!==generation||!host.isConnected)return;
+  let renderer;
+  try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){if(fb)fb.textContent='이 기기에서는 3D를 표시할 수 없어요.';return}
+  fb?.remove();host.prepend(renderer.domElement);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  document.getElementById('weekRow')?.classList.add('sr'); // 2D 요일 칸은 화면낭독기용으로만 남김
+  const detail=document.getElementById('streakDetail');const say=t=>{if(detail)detail.textContent=t};
+
+  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(30,1,.1,100);
+  camera.position.set(5.6,4.6,10.2);camera.lookAt(0,.45,0);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x6b9bb8,2.3));
+  const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(3,8,6);scene.add(sun);
+  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6},o));
+  const water=new THREE.Mesh(new THREE.PlaneGeometry(60,60),M(0x7cc8ee,{roughness:.3,metalness:.05}));
+  water.rotation.x=-Math.PI/2;water.position.y=-.6;scene.add(water);
+  const rig=new THREE.Group();scene.add(rig);
+  const pontoon=new THREE.Mesh(new THREE.BoxGeometry(7.2,.7,1.5),M(0x2b4566,{roughness:.8}));pontoon.position.y=-.35;rig.add(pontoon);
+
+  // 배 부품 — 처음 코드의 치수 그대로
+  const ship=new THREE.Group();rig.add(ship);
+  const part=(p,w,h,d,x,y,z,c)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);p.add(m);return m};
+  const hull=new THREE.Group();ship.add(hull);
+  part(hull,7.5,.65,2.5,0,-.5,0,0x243b57);part(hull,7.2,.15,2.35,0,-.1,0,0xdbeafe);
+  const top=new THREE.Group();top.position.set(-2.9,-.025,0);ship.add(top);
+  part(top,1.1,1.15,1.7,0,.525,0,0xf8fafc);part(top,.8,.18,1.8,0,1.175,0,0xf97316);part(top,.15,.7,.15,0,1.525,0,0x94a3b8);
+
+  // 요일 블록 (단위 상자를 늘려서 계단 ↔ 갑판 모양 사이를 오감)
+  const unit=new THREE.BoxGeometry(1,1,1),capGeo=new THREE.BoxGeometry(1,.05,1),labGeo=new THREE.PlaneGeometry(.62,.31);
+  const blocks=[],targets=[];let ghostEdge=null;
+  for(let i=0;i<7;i++){
+    const isToday=i===6,complete=!isToday||state.done;
+    const mesh=new THREE.Mesh(unit,complete?M(isToday?0xfb923c:0xf97316,{roughness:.55}):M(0x94a3b8,{roughness:.9,transparent:true,opacity:.18,depthWrite:false}));
+    rig.add(mesh);mesh.userData={i};targets.push(mesh);
+    let cap=null;
+    if(complete){cap=new THREE.Mesh(capGeo,M(0xfed7aa));rig.add(cap)}
+    else{ghostEdge=new THREE.LineSegments(new THREE.EdgesGeometry(unit),new THREE.LineBasicMaterial({color:0xea580c,transparent:true,opacity:.8}));mesh.add(ghostEdge)}
+    const lab=new THREE.Mesh(labGeo,new THREE.MeshBasicMaterial({map:labelTex(DAYS[i]),transparent:true,depthWrite:false,opacity:complete?1:.8}));rig.add(lab);
+    blocks.push({i,mesh,cap,lab,complete,isToday,sx:(i-3)*.92,sh:.5+i*.22,shipX:-1.95+i*.78,lift:0});
+  }
+
+  let morph=0,bob=0,tl=null,raf=0,visible=true,angle=-.35,down=null,last=performance.now(),selected=-1;const parts=[];
+  function apply(){
+    blocks.forEach(b=>{
+      const t=inOut(cl(morph*1.3-b.i*.05));
+      const w=lerp(.8,.69,t),h=lerp(b.sh,.65,t),d=lerp(1,1.65,t),x=lerp(b.sx,b.shipX,t),bot=lerp(0,-.025,t)+b.lift;
+      b.mesh.position.set(x,bot+h/2,0);b.mesh.scale.set(w,h,d);
+      if(b.cap){b.cap.position.set(x,bot+h+.025,0);b.cap.scale.set(w-.14,1,d-.14)}
+      b.lab.position.set(x,bot+.2,d/2+.012);
+    });
+    hull.position.y=-1.6*(1-out3(cl(morph/.7)));
+    const s=Math.max(.001,backOut(cl((morph-.55)/.45)));top.scale.set(s,s,s);
+    pontoon.position.y=-.35-1.6*in3(cl(morph/.6));pontoon.visible=morph<.6;ship.visible=morph>0;
+    rig.position.y=bob;rig.rotation.y=angle;
+  }
+  function burst(){
+    const b=blocks[6],cols=[0xf97316,0xfacc15,0xffffff,0xfb923c];
+    for(let k=0;k<26;k++){
+      const m=new THREE.Mesh(new THREE.BoxGeometry(.09,.09,.09),new THREE.MeshBasicMaterial({color:cols[k%4],transparent:true}));
+      m.position.set(b.sx,b.sh+.1,0);rig.add(m);
+      const a=Math.random()*Math.PI*2,s=1.2+Math.random()*1.6;
+      parts.push({m,v:new THREE.Vector3(Math.cos(a)*s,3+Math.random()*2.5,Math.sin(a)*s),life:0});
+    }
+    b.mesh.material.emissive.setHex(0x9a3412);say('오늘 블록 완성! +50 SP');
+    try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
+  }
+  // mode: 'all' = 월요일부터 쌓기, 'today' = 오늘 블록만 떨어뜨리기. 모든 블록이 차 있으면 이어서 배로 합체
+  function play(mode){
+    morph=0;bob=0;selected=-1;blocks.forEach(b=>{b.lift=0;b.complete&&b.mesh.material.emissive.setHex(0)});
+    if(reduce){morph=state.done?1:0;say(state.done?SHIP_MSG:'오늘 학습을 마치면 마지막 블록이 끼워져요.');tl=null;kick();return}
+    const drops={};let land=0;
+    blocks.forEach(b=>{
+      if(!b.complete||(mode==='today'&&!b.isToday))return;
+      const s=mode==='today'?300:b.i*110+(b.isToday?250:0),dur=b.isToday?900:650,lift=b.isToday?6:4;
+      drops[b.i]={s,dur,lift};b.lift=lift;land=Math.max(land,s+dur);
+    });
+    const ship=state.done?land+700:null;
+    tl={t0:performance.now(),drops,burstAt:state.done?land:null,burst:false,morphAt:ship,msg:false,end:ship!=null?ship+1400+3500:land};
+    if(!state.done)say('오늘 학습을 마치면 마지막 블록이 끼워져요.');
+    kick();
+  }
+  function kick(){if(!raf&&visible){last=performance.now();raf=requestAnimationFrame(frame)}}
+  function frame(now){
+    raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;let busy=!!down;
+    if(tl){
+      const e=now-tl.t0;busy=true;
+      blocks.forEach(b=>{const d=tl.drops[b.i];b.lift=!d?0:e<d.s?d.lift:e<d.s+d.dur?d.lift*(1-bounce((e-d.s)/d.dur)):0});
+      if(tl.burstAt!=null&&!tl.burst&&e>=tl.burstAt){tl.burst=true;burst()}
+      if(tl.morphAt!=null){
+        morph=cl((e-tl.morphAt)/1400);
+        if(morph>=1&&!tl.msg){tl.msg=true;say(SHIP_MSG)}
+        const f=e-tl.morphAt-1400;bob=f>0?Math.sin(f/320)*.06*Math.max(0,1-f/3500):0;
+      }
+      if(e>tl.end){tl=null;bob=0}
+    }
+    for(let k=parts.length-1;k>=0;k--){
+      const p=parts[k];p.life+=dt;p.v.y-=9*dt;p.m.position.addScaledVector(p.v,dt);p.m.rotation.x+=dt*6;p.m.material.opacity=Math.max(0,1-p.life/1.1);
+      if(p.life>1.1){rig.remove(p.m);p.m.geometry.dispose();p.m.material.dispose();parts.splice(k,1)}else busy=true;
+    }
+    if(!tl&&!parts.length&&selected<0)blocks[6].mesh.material.emissive.setHex(0);
+    if(ghostEdge&&!reduce){ghostEdge.material.opacity=.45+.4*Math.abs(Math.sin(now/450));busy=true}
+    apply();renderer.render(scene,camera);
+    if(busy)kick();
+  }
+  function select(i){
+    selected=i;const b=blocks[i];
+    say(b.complete?`${DAYS[i]} · 안전학습 완료 (시연 기록)`:'오늘 · 아직 비어 있어요. 학습을 마치면 이 자리에 블록이 끼워져요.');
+    blocks.forEach((o,j)=>o.complete&&o.mesh.material.emissive.setHex(j===i?0x7c2d12:0));kick();
+  }
+
+  const cv=renderer.domElement;
+  cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,angle}});
+  cv.addEventListener('pointermove',e=>{if(!down)return;angle=down.angle+(e.clientX-down.x)*.012;kick()});
+  cv.addEventListener('pointerup',e=>{
+    if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<8){
+      const r=cv.getBoundingClientRect(),ptr=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),ray=new THREE.Raycaster();
+      ray.setFromCamera(ptr,camera);const hit=ray.intersectObjects(targets,false)[0];if(hit)select(hit.object.userData.i);
+    }
+    down=null;
+  });
+  cv.addEventListener('pointercancel',()=>{down=null}); // 세로 스크롤이 시작되면 브라우저가 취소함
+  const rp=document.getElementById('streakReplay'),rs=document.getElementById('streakReset');
+  if(rp)rp.onclick=()=>play('all');
+  if(rs)rs.onclick=()=>{angle=-.35;kick()};
+  const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();kick()};
+  const ro=new ResizeObserver(resize);ro.observe(host);resize();
+  const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)kick();else{cancelAnimationFrame(raf);raf=0}});io.observe(host);
+
+  if(justDone)play('today');
+  else if(!introPlayed)play('all');
+  else{morph=state.done?1:0;if(state.done)say(SHIP_MSG);kick()}
+  introPlayed=true;
+
+  cleanup=()=>{
+    cancelAnimationFrame(raf);ro.disconnect();io.disconnect();
+    scene.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}});
+    renderer.dispose();renderer.forceContextLoss();cv.remove();
+  };
+};
+const days=()=>{document.querySelectorAll('#weekRow > div').forEach((el,i)=>{el.tabIndex=0;el.setAttribute('role','button');el.onclick=()=>{const d=document.getElementById('streakDetail');if(d)d.textContent=el.textContent.trim()+' · '+(i<6||el.querySelector('.ok')?'학습 완료 (시연 기록)':'오늘 학습 미완료');};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}}})};
+new MutationObserver(days).observe(document.getElementById('main'),{childList:true});days();
+if(document.getElementById('streak3d'))window.mountSafetyShip({done:!!document.querySelector('#weekRow .today.ok')});
+
+</script>
+</body>
+</html>
